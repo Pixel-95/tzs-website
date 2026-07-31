@@ -3,199 +3,345 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="TZS begleitet kleine und mittelständische Unternehmen bei KI-Strategie, Automatisierung und moderner IT-Transformation.">
+    <meta name="description" content="TZS begleitet mittelständische Unternehmen beim sicheren KI-Rollout: Wissen schneller verfügbar machen, Prozesse entlasten und sensible Daten kontrolliert nutzen.">
     <title>TZS | KI- und IT-Beratung</title>
+    <link rel="icon" type="image/png" href="assets/logo/TZS_logo_light_withBack.png">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <script src="assets/js/site.js" defer></script>
   </head>
   <body>
-    <main>
-      <section>
-        <p>Ganzheitliche Beratung für Ihren KI-Rollout</p>
-        <h1>KI-Rollout im Mittelstand, von der Strategie bis zur Umsetzung.</h1>
-        <p>TZS identifiziert passende KI-Einsatzfelder, entwickelt tragfähige Lösungen und begleitet ihre Einführung in den Arbeitsalltag. Strategie, Technologie und Umsetzung werden dabei zusammen gedacht.</p>
-        <p><a href="mailto:kontakt@tzs.ai?subject=Erstgespräch%20anfragen">Erstgespräch anfragen</a></p>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="TZS Startseite">
+          <img src="assets/logo/TZS_logo_light_noBack.png" alt="" width="36" height="36">
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="visually-hidden">Navigation öffnen</span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Seitennavigation">
+          <a href="#leistungen">Leistungen</a>
+          <a href="#anwendungen">Anwendungsfälle</a>
+          <a href="#bausteine">Bausteine</a>
+          <a href="#gruender">Gründer</a>
+          <a class="button button--small" href="mailto:info@mario-zinsser.com?subject=Erstgespräch%20anfragen">Erstgespräch</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="shell hero-inner">
+          <h1>
+            <span>KI-Rollout im Mittelstand</span>
+            <span class="hero-title-subtitle">Von der Strategie bis zur Umsetzung.</span>
+          </h1>
+          <p class="hero-copy">KI soll im Arbeitsalltag spürbar entlasten: Wissen schneller verfügbar machen, wiederkehrende Aufgaben vereinfachen und sensible Daten unter Ihrer Kontrolle halten.</p>
+          <a class="button" href="mailto:info@mario-zinsser.com?subject=Erstgespräch%20anfragen">Einsatzfelder besprechen</a>
+        </div>
       </section>
 
-      <section aria-labelledby="ausgangslage-heading">
-        <h2 id="ausgangslage-heading">Typische Ausgangslagen</h2>
-        <p>KI stiftet dann Nutzen, wenn sie einen konkreten Engpass im Arbeitsalltag löst.</p>
-        <ul>
-          <li>Die Einarbeitung neuer Mitarbeitender beansprucht viel Zeit.</li>
-          <li>Unternehmenswissen ist verteilt und schwer zugänglich.</li>
-          <li>Wiederkehrende Aufgaben binden unnötig Ressourcen.</li>
-          <li>Sensible Daten begrenzen den Einsatz öffentlicher KI-Dienste.</li>
-        </ul>
+      <section class="section">
+        <div class="shell">
+          <div class="section-heading section-heading--wide outcome-heading">
+            <p class="eyebrow">Ausgangslage</p>
+            <h2 id="ausgangslage-heading">Von Engpässen zu Lösungen</h2>
+            <p>Wenn Einarbeitung Zeit kostet, Wissen schwer auffindbar ist oder sensible Daten den Einsatz öffentlicher KI begrenzen, setzen wir genau dort an.</p>
+          </div>
+
+          <div class="outcome-list" aria-labelledby="ausgangslage-heading">
+            <article class="outcome-list__item outcome-list__item--blue">
+              <h3>
+                <span>Schneller</span>
+                <strong>Zugang</strong>
+              </h3>
+              <p>Neue Mitarbeitende finden relevante Informationen und Abläufe schneller und können früher selbstständig arbeiten.</p>
+            </article>
+            <article class="outcome-list__item outcome-list__item--sand">
+              <h3>
+                <span>Verfügbares</span>
+                <strong>Wissen</strong>
+              </h3>
+              <p>Unternehmenswissen wird strukturiert zugänglich, damit Teams benötigte Informationen schneller und verlässlich finden.</p>
+            </article>
+            <article class="outcome-list__item outcome-list__item--mist">
+              <h3>
+                <span>Entlastete</span>
+                <strong>Teams</strong>
+              </h3>
+              <p>Wiederkehrende Aufgaben werden gezielt unterstützt, sodass mehr Zeit für fachlich wichtige Arbeit bleibt.</p>
+            </article>
+            <article class="outcome-list__item outcome-list__item--sage">
+              <h3>
+                <span>Sichere</span>
+                <strong>Nutzung</strong>
+              </h3>
+              <p>Eine kontrollierte Betriebsumgebung macht KI auch dort nutzbar, wo sensible Daten besondere Sicherheit erfordern.</p>
+            </article>
+          </div>
+        </div>
       </section>
 
-      <section id="leistungen">
-        <h2>Leistungen</h2>
-        <p>Von der ersten Potenzialanalyse bis zur produktiven KI-Anwendung.</p>
-        <p>Wir schaffen Klarheit, priorisieren Vorhaben und setzen Lösungen um. Diese Leistungen beschreiben, wie wir Sie auf dem Weg zu einer produktiven KI-Anwendung begleiten.</p>
+      <section class="section carousel-section" id="leistungen">
+        <div class="shell">
+          <div class="section-heading section-heading--wide">
+            <p class="eyebrow">Beratung &amp; Umsetzung</p>
+            <h2>Unsere Leistungen</h2>
+            <p>Sie müssen nicht zuerst das richtige Tool auswählen. Wir klären, wo KI wirklich Nutzen stiftet, setzen eine passende Lösung auf und bringen sie sicher in den Arbeitsalltag.</p>
+          </div>
 
-        <article>
-          <h3>Sichere KI mit voller Datenkontrolle</h3>
-          <p>Wir entwickeln KI-Lösungen, mit denen Sie sensible Daten nutzen können, ohne die Kontrolle über Informationen oder Systeme abzugeben. Die Daten bleiben dabei in Ihrem Verantwortungsbereich.</p>
-          <ul>
-            <li>Datenschutz</li>
-            <li>Datenkontrolle</li>
-            <li>Eigene Umgebung</li>
-          </ul>
-        </article>
+          <div class="carousel" data-carousel>
+            <div class="carousel-track" data-carousel-track tabindex="0" aria-label="Leistungen">
+              <article class="carousel-card service-card card--charcoal">
+                <span class="card-number">01</span>
+                <h3>Sichere KI mit voller Datenkontrolle</h3>
+                <p>Wir entwickeln KI-Lösungen, mit denen Sie sensible Daten nutzen können, ohne die Kontrolle über Informationen oder Systeme abzugeben. Die Daten bleiben dabei in Ihrem Verantwortungsbereich.</p>
+                <ul class="keyword-list">
+                  <li>Datenschutz</li>
+                  <li>Datenkontrolle</li>
+                  <li>Eigene Umgebung</li>
+                </ul>
+                <span class="card-watermark" aria-hidden="true">01</span>
+              </article>
 
-        <article>
-          <h3>Wissens-Datenbanken</h3>
-          <p>Wir erschließen interne Dokumentation, Abläufe und Fachwissen so, dass Mitarbeitende Fragen in natürlicher Sprache stellen und verlässliche Antworten schnell finden können.</p>
-          <ul>
-            <li>Schnelle Antworten</li>
-            <li>Weniger Suchaufwand</li>
-            <li>Wissen verfügbar</li>
-          </ul>
-        </article>
+              <article class="carousel-card service-card card--blue">
+                <span class="card-number">02</span>
+                <h3>Unternehmenswissen sofort verfügbar</h3>
+                <p>Wir erschließen interne Dokumentation, Abläufe und Fachwissen so, dass Mitarbeitende Fragen in natürlicher Sprache stellen und verlässliche Antworten schnell finden können.</p>
+                <ul class="keyword-list">
+                  <li>Schnelle Antworten</li>
+                  <li>Weniger Suchaufwand</li>
+                  <li>Wissen verfügbar</li>
+                </ul>
+                <span class="card-watermark" aria-hidden="true">02</span>
+              </article>
 
-        <article>
-          <h3>KI-Assistenten für Kunden und Teams</h3>
-          <p>Wir entwickeln digitale Assistenten, die Kunden beraten, Anfragen schneller beantworten und interne Teams im Arbeitsalltag entlasten.</p>
-          <ul>
-            <li>Beratung</li>
-            <li>Schnellere Antworten</li>
-            <li>Entlastung</li>
-          </ul>
-        </article>
+              <article class="carousel-card service-card card--sand">
+                <span class="card-number">03</span>
+                <h3>KI-Assistenten für Kunden und Teams</h3>
+                <p>Wir entwickeln digitale Assistenten, die Kunden beraten, Anfragen schneller beantworten und interne Teams im Arbeitsalltag entlasten.</p>
+                <ul class="keyword-list">
+                  <li>Beratung</li>
+                  <li>Schnellere Antworten</li>
+                  <li>Entlastung</li>
+                </ul>
+                <span class="card-watermark" aria-hidden="true">03</span>
+              </article>
 
-        <article>
-          <h3>KI-Potenzialanalyse</h3>
-          <p>Gemeinsam analysieren wir Ihre Prozesse und Rahmenbedingungen. So wird klar, wo KI echten Nutzen stiftet und womit Sie sinnvoll starten können.</p>
-          <ul>
-            <li>Klarheit</li>
-            <li>Priorisierung</li>
-            <li>Sicher entscheiden</li>
-          </ul>
-        </article>
+              <article class="carousel-card service-card card--mist">
+                <span class="card-number">04</span>
+                <h3>Klarheit, wo KI sich lohnt</h3>
+                <p>Gemeinsam analysieren wir Ihre Prozesse und Rahmenbedingungen. So wird klar, wo KI echten Nutzen stiftet und womit Sie sinnvoll starten können.</p>
+                <ul class="keyword-list">
+                  <li>Klarheit</li>
+                  <li>Priorisierung</li>
+                  <li>Sicher entscheiden</li>
+                </ul>
+                <span class="card-watermark" aria-hidden="true">04</span>
+              </article>
 
-        <article>
-          <h3>Dokumenten-Automatisierung</h3>
-          <p>Wir reduzieren manuellen Aufwand bei Rechnungen, Angeboten, Formularen und Verträgen, damit Informationen schneller dort ankommen, wo sie gebraucht werden.</p>
-          <ul>
-            <li>Weniger Handarbeit</li>
-            <li>Schnellere Bearbeitung</li>
-            <li>Mehr Effizienz</li>
-          </ul>
-        </article>
+              <article class="carousel-card service-card card--sage">
+                <span class="card-number">05</span>
+                <h3>Weniger Handarbeit bei Dokumenten</h3>
+                <p>Wir reduzieren manuellen Aufwand bei Rechnungen, Angeboten, Formularen und Verträgen, damit Informationen schneller dort ankommen, wo sie gebraucht werden.</p>
+                <ul class="keyword-list">
+                  <li>Weniger Handarbeit</li>
+                  <li>Schnellere Bearbeitung</li>
+                  <li>Mehr Effizienz</li>
+                </ul>
+                <span class="card-watermark" aria-hidden="true">05</span>
+              </article>
+            </div>
 
+            <div class="carousel-controls" aria-label="Leistungen durchblättern">
+              <button type="button" data-carousel-prev aria-label="Vorherige Leistungen">←</button>
+              <button type="button" data-carousel-next aria-label="Nächste Leistungen">→</button>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="plattform-heading">
-        <h2 id="plattform-heading">Bausteine unserer Umsetzung</h2>
-        <p>Diese Bausteine sind keine Produkte von der Stange. Wir wählen und kombinieren sie passend zu Ihren Prozessen, Ihrer Datenlage und Ihren Sicherheitsanforderungen. Nicht jedes Projekt braucht alle Komponenten.</p>
+      <section class="section" id="anwendungen">
+        <div class="shell">
+          <div class="section-heading section-heading--wide">
+            <p class="eyebrow">Anwendungsfälle</p>
+            <h2>Konkrete Anwendungsfälle</h2>
+            <p>So wird aus KI spürbare Entlastung im Arbeitsalltag.</p>
+          </div>
 
-        <article>
-          <h3>Chat</h3>
-          <img src="assets/images/chat.png" alt="Beispiel eines KI-Chats" width="120">
-          <p>Ein sicherer Arbeitsbereich für Fragen, Entwürfe, Zusammenfassungen und Analysen mit passenden KI-Modellen.</p>
-        </article>
+          <div class="use-case-list">
+            <article class="use-case">
+              <span>01</span>
+              <h3>Schnelleres Onboarding</h3>
+              <p>Neue Mitarbeitende werden schneller arbeitsfähig. Ein KI-Assistent beantwortet Fragen zu Prozessen, Regeln und Fachwissen direkt im Arbeitskontext.</p>
+            </article>
 
-        <article>
-          <h3>Agents</h3>
-          <img src="assets/images/agents.png" alt="Beispiel eines KI-Agenten" width="120">
-          <p>KI-Agenten übernehmen wiederkehrende Aufgaben, bereiten Informationen auf und unterstützen Teams in klar abgegrenzten Prozessen.</p>
-        </article>
+            <article class="use-case">
+              <span>02</span>
+              <h3>Unternehmenswissen sofort verfügbar</h3>
+              <p>Teams finden Richtlinien, Dokumente und Fachwissen direkt, statt Informationen über verstreute Ablagen hinweg suchen zu müssen.</p>
+            </article>
 
-        <article>
-          <h3>Knowledge</h3>
-          <img src="assets/images/knowledge.png" alt="Beispiel einer Wissensdatenbank" width="120">
-          <p>Interne Dokumente und Fachwissen werden durchsuchbar, damit Mitarbeitende verlässliche Antworten in natürlicher Sprache erhalten.</p>
-        </article>
-
-        <article>
-          <h3>Workflow</h3>
-          <img src="assets/images/workflow.png" alt="Beispiel eines automatisierten Workflows" width="120">
-          <p>Wiederkehrende Abläufe werden mit KI und bestehenden Systemen verbunden, von der Anfrage bis zur Übergabe an das Zielsystem.</p>
-        </article>
-
-        <article>
-          <h3>API</h3>
-          <img src="assets/images/api.png" alt="Beispiel einer API-Anbindung" width="120">
-          <p>KI-Funktionen werden über Schnittstellen in bestehende Anwendungen, Datenquellen und Prozesse integriert.</p>
-        </article>
+            <article class="use-case">
+              <span>03</span>
+              <h3>Sensible Fachbereiche sicher unterstützen</h3>
+              <p>Für juristische, medizinische und andere sensible Anwendungsfälle entwickeln wir Lösungen mit passender Datenkontrolle und einer geeigneten Betriebsumgebung, etwa lokalem oder eigenem Hosting. So bleiben vertrauliche Informationen in Ihrem Verantwortungsbereich.</p>
+            </article>
+          </div>
+        </div>
       </section>
 
-      <section id="anwendungen">
-        <h2>Anwendungsbeispiele</h2>
-        <p>So werden Leistungen und Bausteine zu konkreten Lösungen für Ihren Arbeitsalltag.</p>
+      <section class="section carousel-section" id="bausteine">
+        <div class="shell">
+          <div class="section-heading section-heading--wide">
+            <p class="eyebrow">Umsetzung</p>
+            <h2>Bausteine unserer Umsetzung</h2>
+            <p>Diese Bausteine sind keine Produkte von der Stange. Wir wählen und kombinieren sie passend zu Ihren Prozessen, Ihrer Datenlage und Ihren Sicherheitsanforderungen. Nicht jedes Projekt braucht alle Komponenten.</p>
+          </div>
 
-        <article>
-          <h3>Schnelleres Onboarding</h3>
-          <p>Neue Mitarbeitende finden schneller in Prozesse, Regeln und Fachwissen. Ein KI-Assistent beantwortet Fragen im Arbeitskontext und verkürzt die Zeit bis zur sicheren Mitarbeit.</p>
-        </article>
+          <div class="carousel" data-carousel>
+            <div class="carousel-track" data-carousel-track tabindex="0" aria-label="Bausteine unserer Umsetzung">
+              <article class="carousel-card product-card card--blue">
+                <div>
+                  <span class="card-number">01</span>
+                  <h3>Chat</h3>
+                  <p>Ein sicherer Arbeitsbereich für Fragen, Entwürfe, Zusammenfassungen und Analysen mit passenden KI-Modellen.</p>
+                </div>
+                <img src="assets/images/chat.png" alt="Beispiel eines KI-Chats">
+              </article>
 
-        <article>
-          <h3>Unternehmenswissen sofort verfügbar</h3>
-          <p>Dokumente, Richtlinien und Fachwissen werden zentral durchsuchbar. Teams erhalten nachvollziehbare Antworten, ohne sich durch verstreute Dateien und komplexe Confluence-Strukturen arbeiten zu müssen.</p>
-        </article>
+              <article class="carousel-card product-card card--sand">
+                <div>
+                  <span class="card-number">02</span>
+                  <h3>Agents</h3>
+                  <p>KI-Agenten übernehmen wiederkehrende Aufgaben, bereiten Informationen auf und unterstützen Teams in klar abgegrenzten Prozessen.</p>
+                </div>
+                <img src="assets/images/agents.png" alt="Beispiel eines KI-Agenten">
+              </article>
 
-        <article>
-          <h3>Sensible Fachbereiche sicher unterstützen</h3>
-          <p>Für juristische, medizinische und andere sensible Anwendungsfälle entwickeln wir Lösungen mit passender Datenkontrolle und einer geeigneten Betriebsumgebung, etwa lokalem oder eigenem Hosting. So bleiben vertrauliche Informationen in Ihrem Verantwortungsbereich.</p>
-        </article>
+              <article class="carousel-card product-card card--mist">
+                <div>
+                  <span class="card-number">03</span>
+                  <h3>Knowledge</h3>
+                  <p>Interne Dokumente und Fachwissen werden durchsuchbar, damit Mitarbeitende verlässliche Antworten in natürlicher Sprache erhalten.</p>
+                </div>
+                <img src="assets/images/knowledge.png" alt="Beispiel einer Wissensdatenbank">
+              </article>
+
+              <article class="carousel-card product-card card--charcoal">
+                <div>
+                  <span class="card-number">04</span>
+                  <h3>Workflow</h3>
+                  <p>Wiederkehrende Abläufe werden mit KI und bestehenden Systemen verbunden, von der Anfrage bis zur Übergabe an das Zielsystem.</p>
+                </div>
+                <img src="assets/images/workflow.png" alt="Beispiel eines automatisierten Workflows">
+              </article>
+
+              <article class="carousel-card product-card card--sage">
+                <div>
+                  <span class="card-number">05</span>
+                  <h3>API</h3>
+                  <p>KI-Funktionen werden über Schnittstellen in bestehende Anwendungen, Datenquellen und Prozesse integriert.</p>
+                </div>
+                <img src="assets/images/api.png" alt="Beispiel einer API-Anbindung">
+              </article>
+            </div>
+
+            <div class="carousel-controls" aria-label="Bausteine durchblättern">
+              <button type="button" data-carousel-prev aria-label="Vorherige Bausteine">←</button>
+              <button type="button" data-carousel-next aria-label="Nächste Bausteine">→</button>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section id="gruender">
-        <h2>Die Gründer</h2>
-        <img src="assets/images/founder.png" alt="Dr. Martin Tschöpe und Dr. Mario Zinßer" width="360">
-        <p>TZS verbindet wissenschaftliche Tiefe, langjährige Softwareentwicklung und praxisnahe KI-Umsetzung.</p>
+      <section class="section" id="gruender">
+        <div class="shell">
+          <div class="founder-intro">
+            <img src="assets/images/founder.png" alt="Dr. Martin Tschöpe und Dr. Mario Zinßer">
+            <div>
+              <p class="eyebrow">Über TZS</p>
+              <h2>Die Gründer</h2>
+              <p>TZS verbindet wissenschaftliche Tiefe, langjährige Softwareentwicklung und praxisnahe KI-Umsetzung.</p>
+            </div>
+          </div>
 
-        <article>
-          <h3>Dr. Martin Tschöpe</h3>
-          <p>KI-Strategie, Systemarchitektur und belastbare Softwarelösungen.</p>
-          <h4>Schwerpunkte</h4>
-          <ul>
-            <li>KI-Strategie und technische Machbarkeit</li>
-            <li>Systemarchitektur und sichere Umsetzung</li>
-            <li>Wissenschaftliches Rechnen und maschinelles Lernen</li>
-          </ul>
-          <details>
-            <summary>Werdegang und Veröffentlichungen</summary>
-            <ul>
-              <li>Frühe KI-Arbeit bereits im Studium: 2018 Forschung zu Neural Networks an der Universität Stuttgart.</li>
-              <li>Wissenschaftliche Stationen in Physik und theoretischer Chemie mit Fokus auf Simulation, Modellierung und algorithmische Verfahren.</li>
-              <li>Arbeit an maschinellem Lernen und datengetriebenen Ansätzen, um komplexe Systeme rechnerisch zu analysieren und praktisch nutzbar zu machen.</li>
-              <li>Entwicklung und Erweiterung wissenschaftlicher Software für Simulation, Auswertung und technisch präzise Berechnungen.</li>
-              <li>2020 Mitautor einer Veröffentlichung zur Nutzung von Neural Networks für dynamische Modelle und wissenschaftliche Vorhersagen.</li>
-              <li>Heute liegt sein Fokus auf KI-Strategie, technischer Machbarkeit, Systemarchitektur und der Umsetzung robuster KI-Lösungen im Unternehmenskontext.</li>
-              <li>Langjährige Erfahrung darin, komplexe fachliche Fragestellungen in saubere, belastbare und nachvollziehbare Software zu überführen.</li>
-            </ul>
-          </details>
-          <p><a href="https://www.linkedin.com/in/martintschoepe/" rel="noreferrer">LinkedIn</a></p>
-        </article>
+          <div class="founder-grid">
+            <article class="founder-profile">
+              <h3>Dr. rer. nat. Martin Tschöpe</h3>
+              <p class="profile-lead">KI-Strategie, Systemarchitektur und belastbare Softwarelösungen.</p>
+              <h4>Schwerpunkte</h4>
+              <ul>
+                <li>KI-Strategie und technische Machbarkeit</li>
+                <li>Systemarchitektur und sichere Umsetzung</li>
+                <li>Wissenschaftliches Rechnen und maschinelles Lernen</li>
+              </ul>
+              <details>
+                <summary>Werdegang</summary>
+                <ul>
+                  <li>Frühe KI-Arbeit bereits im Studium: 2018 Forschung zu Neural Networks an der Universität Stuttgart.</li>
+                  <li>Wissenschaftliche Stationen in Physik und theoretischer Chemie mit Fokus auf Simulation, Modellierung und algorithmische Verfahren.</li>
+                  <li>Arbeit an maschinellem Lernen und datengetriebenen Ansätzen, um komplexe Systeme rechnerisch zu analysieren und praktisch nutzbar zu machen.</li>
+                  <li>Entwicklung und Erweiterung wissenschaftlicher Software für Simulation, Auswertung und technisch präzise Berechnungen.</li>
+                  <li>2020 Mitautor einer Veröffentlichung zur Nutzung von Neural Networks für dynamische Modelle und wissenschaftliche Vorhersagen.</li>
+                  <li>Heute liegt sein Fokus auf KI-Strategie, technischer Machbarkeit, Systemarchitektur und der Umsetzung robuster KI-Lösungen im Unternehmenskontext.</li>
+                  <li>Langjährige Erfahrung darin, komplexe fachliche Fragestellungen in saubere, belastbare und nachvollziehbare Software zu überführen.</li>
+                </ul>
+              </details>
+              <a class="text-link" target="_blank" href="https://www.linkedin.com/in/martintschoepe/" rel="noreferrer">LinkedIn ↗</a>
+            </article>
 
-        <article>
-          <h3>Dr. Mario Zinßer</h3>
-          <p>Praxisnahe KI-Anwendungen, Produktentwicklung und operative Umsetzung.</p>
-          <h4>Schwerpunkte</h4>
-          <ul>
-            <li>KI-Modelle und Data Science</li>
-            <li>Produkt- und Softwareentwicklung</li>
-            <li>Prozessoptimierung und Einführung im Arbeitsalltag</li>
-          </ul>
-          <details>
-            <summary>Werdegang</summary>
-            <ul>
-              <li>2023 bis 2025 Head of Research and Development bei TRIQ: Teamleitung und Prozessoptimierung im Bereich Data Science, Entwicklung von KI-Modellen mittels Python und mobile Produktentwicklung.</li>
-              <li>2019 bis 2022 Promotion am KIT: Entwicklung einer Simulationssoftware für photovoltaische Systeme.</li>
-              <li>Seit 14 Jahren Software- und KI-Erfahrung in Forschung, Simulationssoftware und Produktentwicklung.</li>
-              <li>Mehrere Jahre in Forschung und wissenschaftlicher Softwareentwicklung mit Fokus auf Modellierung, Datenanalyse und technische Systeme.</li>
-              <li>Starker Fokus auf praxisnahe KI-Anwendungen, Produktumsetzung und Lösungen, die im Arbeitsalltag bestehen.</li>
-            </ul>
-          </details>
-          <p><a href="https://www.linkedin.com/in/mario-zinsser/" rel="noreferrer">LinkedIn</a> <a href="https://mario-zinsser.com" rel="noreferrer">Website</a></p>
-        </article>
+            <article class="founder-profile">
+              <h3>Dr.-Ing. Mario Zinßer</h3>
+              <p class="profile-lead">Praxisnahe KI-Anwendungen, Produktentwicklung und operative Umsetzung.</p>
+              <h4>Schwerpunkte</h4>
+              <ul>
+                <li>KI-Modelle und Data Science</li>
+                <li>Produkt- und Softwareentwicklung</li>
+                <li>Prozessoptimierung und Einführung im Arbeitsalltag</li>
+              </ul>
+              <details>
+                <summary>Werdegang</summary>
+                <ul>
+                  <li>2023 bis 2025 Head of Research and Development bei TRIQ: Teamleitung und Prozessoptimierung im Bereich Data Science, Entwicklung von KI-Modellen mittels Python und mobile Produktentwicklung.</li>
+                  <li>2019 bis 2022 Promotion am KIT: Entwicklung einer Simulationssoftware für photovoltaische Systeme.</li>
+                  <li>Seit 14 Jahren Software- und KI-Erfahrung in Forschung, Simulationssoftware und Produktentwicklung.</li>
+                  <li>Mehrere Jahre in Forschung und wissenschaftlicher Softwareentwicklung mit Fokus auf Modellierung, Datenanalyse und technische Systeme.</li>
+                  <li>Starker Fokus auf praxisnahe KI-Anwendungen, Produktumsetzung und Lösungen, die im Arbeitsalltag bestehen.</li>
+                </ul>
+              </details>
+              <p class="profile-links">
+                <a class="text-link" target="_blank" href="https://www.linkedin.com/in/mario-zinsser/" rel="noreferrer">LinkedIn ↗</a>
+                <a class="text-link" target="_blank" href="https://mario-zinsser.com" rel="noreferrer">Website ↗</a>
+              </p>
+            </article>
+          </div>
+        </div>
       </section>
 
-      <section id="kontakt">
-        <h2>Bereit für den nächsten sinnvollen KI-Schritt?</h2>
-        <p>In einem unverbindlichen Erstgespräch ordnen wir mögliche Einsatzfelder, Risiken und einen realistischen Startpunkt gemeinsam ein.</p>
-        <p><a href="mailto:kontakt@tzs.ai?subject=Erstgespräch%20anfragen">Erstgespräch anfragen</a></p>
-        <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutzerklärung</a></p>
+      <section class="section contact-section" id="kontakt">
+        <div class="shell">
+          <div class="contact-panel">
+            <p class="eyebrow">Erster Schritt</p>
+            <h2>Finden wir Ihren ersten sinnvollen KI-Anwendungsfall.</h2>
+            <p>Im Erstgespräch klären wir, wo KI spürbar entlastet, welche Rahmenbedingungen gelten und womit ein realistischer Start gelingt.</p>
+            <a class="button button--light" href="mailto:info@mario-zinsser.com?subject=Erstgespräch%20anfragen">Einsatzfelder besprechen</a>
+          </div>
+        </div>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p>TZS · Tschöpe Zinßer Solutions</p>
+        <nav aria-label="Rechtliche Hinweise">
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutzerklärung</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>
