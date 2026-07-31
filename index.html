@@ -1,1464 +1,201 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TZS | AI / IT Consulting</title>
-    <link rel="icon" type="image/png" href="assets/logo/TZS_logo_dark_withBack.png" />
-    <meta name="theme-color" content="#15171b" />
-    <meta
-      name="description"
-      content="TZS berät kleine und mittelständische Unternehmen in AI-Strategie, Automatisierung und moderner IT-Transformation."
-    />
-    <link
-      rel="preload"
-      href="assets/fonts/SpaceGrotesk-Variable.ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="assets/fonts/Manrope-Variable.ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
-    />
-    <style>
-      @font-face {
-        font-family: "Space Grotesk";
-        src: url("assets/fonts/SpaceGrotesk-Variable.ttf") format("truetype");
-        font-display: swap;
-        font-weight: 300 700;
-      }
-
-      @font-face {
-        font-family: "Manrope";
-        src: url("assets/fonts/Manrope-Variable.ttf") format("truetype");
-        font-display: swap;
-        font-weight: 200 800;
-      }
-
-      :root {
-        --bg: #121417;
-        --bg-soft: #17191d;
-        --bg-deep: #0d0f12;
-        --header: rgba(14, 16, 19, 0.84);
-        --badge-top: rgba(29, 32, 37, 0.94);
-        --badge-bottom: rgba(15, 17, 20, 0.99);
-        --line: rgba(255, 255, 255, 0.08);
-        --line-strong: rgba(92, 155, 240, 0.18);
-        --text: #f1f4f8;
-        --muted: #949da8;
-        --muted-strong: #b1bac6;
-        --accent: #5c9bf0;
-        --accent-soft: rgba(92, 155, 240, 0.08);
-        --content-width: 1120px;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        font-family: "Manrope", "Aptos", "Segoe UI", sans-serif;
-        color: var(--text);
-        background:
-          radial-gradient(circle at 12% 0%, rgba(92, 155, 240, 0.045), transparent 24%),
-          radial-gradient(circle at 88% 18%, rgba(92, 155, 240, 0.028), transparent 16%),
-          radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.025), transparent 38%),
-          linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 44%, var(--bg-deep) 100%);
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: -1;
-        background:
-          linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 24%),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-        background-size: 100% 100%, 120px 100%;
-        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 72%);
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      :focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 4px;
-      }
-
-      img {
-        display: block;
-        max-width: 100%;
-      }
-
-      .page-shell {
-        width: min(calc(100% - 2rem), var(--content-width));
-        margin: 0 auto;
-      }
-
-      .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        isolation: isolate;
-        backdrop-filter: blur(14px);
-        background: var(--header);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      }
-
-      .site-header__inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        min-height: 76px;
-      }
-
-      .site-header__bar {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        min-width: 0;
-      }
-
-      .brand-lockup {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.9rem;
-      }
-
-      .brand-mark {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex: 0 0 auto;
-        width: clamp(56px, 6vw, 70px);
-        padding: 0.6rem;
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        border-radius: 16px;
-        background: linear-gradient(180deg, var(--badge-top), var(--badge-bottom));
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
-      }
-
-      .brand-mark img {
-        width: 100%;
-        height: auto;
-      }
-
-      .brand-copy {
-        display: grid;
-        gap: 0.12rem;
-      }
-
-      .brand-copy strong,
-      h1,
-      h2,
-      h3,
-      .eyebrow,
-      .button,
-      .mini-label {
-        font-family: "Space Grotesk", "Aptos Display", "Segoe UI", sans-serif;
-        letter-spacing: -0.03em;
-      }
-
-      .brand-copy strong {
-        font-size: 0.98rem;
-        font-weight: 600;
-      }
-
-      .brand-copy span {
-        color: var(--muted);
-        font-size: 0.84rem;
-      }
-
-      .nav-toggle {
-        display: none;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 0.28rem;
-        width: 3rem;
-        height: 3rem;
-        padding: 0;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.02);
-        color: var(--text);
-        cursor: pointer;
-        transition:
-          transform 180ms ease,
-          border-color 180ms ease,
-          background 180ms ease;
-      }
-
-      .nav-toggle:hover,
-      .nav-toggle:focus-visible {
-        transform: translateY(-1px);
-        border-color: rgba(92, 155, 240, 0.24);
-        background: rgba(92, 155, 240, 0.08);
-      }
-
-      .nav-toggle__line {
-        display: block;
-        width: 1.05rem;
-        height: 1.5px;
-        border-radius: 999px;
-        background: currentColor;
-        transition: transform 180ms ease, opacity 180ms ease;
-        transform-origin: center;
-      }
-
-      .nav-toggle[aria-expanded="true"] {
-        border-color: rgba(92, 155, 240, 0.28);
-        background: rgba(92, 155, 240, 0.12);
-      }
-
-      .nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(1) {
-        transform: translateY(0.37rem) rotate(45deg);
-      }
-
-      .nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(2) {
-        opacity: 0;
-      }
-
-      .nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(3) {
-        transform: translateY(-0.37rem) rotate(-45deg);
-      }
-
-      .nav-links {
-        gap: 1.1rem;
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      .nav-links__panel {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 1.1rem;
-      }
-
-      .nav-links a {
-        position: relative;
-        padding-bottom: 0.16rem;
-        transition: color 180ms ease;
-      }
-
-      .nav-links a::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: -0.18rem;
-        width: 100%;
-        height: 1px;
-        background: var(--accent);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 180ms ease;
-      }
-
-      .nav-links a:hover,
-      .nav-links a:focus-visible {
-        color: var(--text);
-      }
-
-      .nav-links a:hover::after,
-      .nav-links a:focus-visible::after {
-        transform: scaleX(1);
-      }
-
-      main {
-        padding: 2rem 0 4rem;
-        transition: filter 220ms ease, opacity 220ms ease;
-      }
-
-      .section {
-        padding: 4.5rem 0;
-        border-top: 1px solid var(--line);
-      }
-
-      .hero {
-        padding: 3rem 0 5rem;
-        border-top: 0;
-      }
-
-      .hero-grid,
-      .founders-grid {
-        display: grid;
-        gap: 2rem;
-      }
-
-      .hero-grid {
-        align-items: end;
-      }
-
-      .founders-grid {
-        align-items: start;
-      }
-
-      .hero-copy {
-        max-width: none;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.55rem;
-        margin-bottom: 1.2rem;
-        color: var(--accent);
-        font-size: 0.8rem;
-        font-weight: 600;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      .eyebrow::before {
-        content: "";
-        width: 2.6rem;
-        height: 1px;
-        background: currentColor;
-      }
-
-      h1 {
-        max-width: none;
-        margin: 0;
-        font-size: clamp(2.4rem, 8vw, 6.2rem);
-        line-height: 0.94;
-        font-weight: 600;
-      }
-
-      .hero-heading__line {
-        display: block;
-        white-space: nowrap;
-      }
-
-      .lead {
-        max-width: 38rem;
-        margin: 1.5rem 0 0;
-        color: var(--muted-strong);
-        font-size: clamp(1rem, 2vw, 1.16rem);
-        line-height: 1.8;
-      }
-
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.9rem;
-        margin-top: 1.75rem;
-      }
-
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 3.15rem;
-        padding: 0.82rem 1.3rem;
-        border: 1px solid transparent;
-        border-radius: 999px;
-        font-size: 0.95rem;
-        font-weight: 600;
-        transition:
-          transform 180ms ease,
-          border-color 180ms ease,
-          background 180ms ease,
-          color 180ms ease;
-      }
-
-      .button:hover,
-      .button:focus-visible {
-        transform: translateY(-1px);
-      }
-
-      .button--primary {
-        border-color: rgba(92, 155, 240, 0.24);
-        background: rgba(92, 155, 240, 0.09);
-      }
-
-      .button--primary:hover,
-      .button--primary:focus-visible {
-        background: rgba(92, 155, 240, 0.13);
-      }
-
-      .button--secondary {
-        color: var(--muted-strong);
-        border-color: rgba(255, 255, 255, 0.12);
-        background: rgba(255, 255, 255, 0.02);
-      }
-
-      .button--secondary:hover,
-      .button--secondary:focus-visible {
-        color: var(--text);
-        border-color: rgba(255, 255, 255, 0.18);
-      }
-
-      .founder-card {
-        display: grid;
-        gap: 1rem;
-        align-content: start;
-        align-self: start;
-      }
-
-      .founder-summary {
-        margin: 0;
-      }
-
-      .founder-cv {
-        display: grid;
-        gap: 0.72rem;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .founder-cv li {
-        position: relative;
-        padding-left: 1rem;
-        color: var(--muted);
-        line-height: 1.72;
-      }
-
-      .founder-cv li::before {
-        content: "";
-        position: absolute;
-        top: 0.7rem;
-        left: 0;
-        width: 0.38rem;
-        height: 0.38rem;
-        border-radius: 999px;
-        background: var(--accent);
-        box-shadow: 0 0 0 0.22rem rgba(92, 155, 240, 0.12);
-      }
-
-      .founder-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.7rem;
-      }
-
-      .founder-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        min-height: 2.65rem;
-        padding: 0.62rem 0.9rem;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.02);
-        color: var(--muted-strong);
-        font-size: 0.92rem;
-        font-weight: 600;
-        transition:
-          transform 180ms ease,
-          border-color 180ms ease,
-          background 180ms ease,
-          color 180ms ease;
-      }
-
-      .founder-link:hover,
-      .founder-link:focus-visible {
-        transform: translateY(-1px);
-        border-color: rgba(92, 155, 240, 0.22);
-        background: rgba(92, 155, 240, 0.08);
-        color: var(--text);
-      }
-
-      .founder-link__icon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 1rem;
-        height: 1rem;
-        color: currentColor;
-      }
-
-      .founder-link__icon svg {
-        display: block;
-        width: 100%;
-        height: 100%;
-        fill: currentColor;
-      }
-
-      .hero-notes {
-        display: grid;
-        gap: 1.8rem;
-        max-width: none;
-        margin-top: 0.75rem;
-      }
-
-      .note,
-      .text-block,
-      .closing {
-        padding-top: 1rem;
-        border-top: 1px solid var(--line-strong);
-      }
-
-      .services-shell {
-        display: grid;
-        gap: 1rem;
-      }
-
-      .services-nav {
-        display: grid;
-        gap: 0.65rem;
-        align-content: start;
-      }
-
-      .service-entry {
-        display: block;
-      }
-
-      .service-option {
-        position: relative;
-        width: 100%;
-        appearance: none;
-        padding: 0.62rem 2.5rem 0.72rem 0.95rem;
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: 22px;
-        background:
-          linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0)),
-          rgba(255, 255, 255, 0.01);
-        color: var(--muted-strong);
-        font: inherit;
-        text-align: left;
-        cursor: pointer;
-        transition:
-          transform 180ms ease,
-          border-color 180ms ease,
-          background 180ms ease,
-          box-shadow 180ms ease,
-          color 180ms ease;
-      }
-
-      .service-option:hover,
-      .service-option:focus-visible {
-        transform: translateX(4px);
-        border-color: rgba(92, 155, 240, 0.2);
-        background:
-          linear-gradient(180deg, rgba(92, 155, 240, 0.07), rgba(255, 255, 255, 0)),
-          rgba(255, 255, 255, 0.02);
-        color: var(--text);
-      }
-
-      .service-option.is-active {
-        border-color: rgba(92, 155, 240, 0.3);
-        background:
-          linear-gradient(180deg, rgba(92, 155, 240, 0.1), rgba(255, 255, 255, 0)),
-          rgba(255, 255, 255, 0.025);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-        color: var(--text);
-      }
-
-      .service-option__top {
-        position: absolute;
-        top: 0.48rem;
-        right: 0.82rem;
-      }
-
-      .service-option__index {
-        font-family: "Space Grotesk", "Aptos Display", "Segoe UI", sans-serif;
-      }
-
-      .service-option__index {
-        color: rgba(255, 255, 255, 0.4);
-        font-size: 0.76rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        transition: color 180ms ease, transform 180ms ease;
-      }
-
-      .service-option:hover .service-option__index,
-      .service-option:focus-visible .service-option__index,
-      .service-option.is-active .service-option__index {
-        color: var(--accent);
-        transform: translateX(2px);
-      }
-
-      .service-option__title {
-        display: block;
-        max-width: 100%;
-        font-family: "Space Grotesk", "Aptos Display", "Segoe UI", sans-serif;
-        font-size: clamp(1.02rem, 1.9vw, 1.28rem);
-        line-height: 1.08;
-        text-wrap: balance;
-        hyphens: auto;
-        overflow-wrap: anywhere;
-      }
-
-      .service-display {
-        position: relative;
-      }
-
-      .service-mobile-detail {
-        display: none;
-      }
-
-      .service-mobile-detail[hidden] {
-        display: none;
-      }
-
-      .service-mobile-detail .mini-label {
-        margin-bottom: 0;
-      }
-
-      .service-mobile-detail h3 {
-        margin: 0;
-        font-size: 1.28rem;
-        line-height: 1;
-        font-weight: 600;
-        text-wrap: balance;
-        hyphens: auto;
-        overflow-wrap: anywhere;
-      }
-
-      .service-mobile-detail p {
-        margin: 0;
-        color: var(--muted-strong);
-        line-height: 1.72;
-      }
-
-      .service-detail {
-        gap: 1.1rem;
-        padding: clamp(1.35rem, 3vw, 2rem);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-radius: 28px;
-        background:
-          radial-gradient(circle at 100% 0%, rgba(92, 155, 240, 0.16), transparent 34%),
-          linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.012));
-        box-shadow:
-          0 24px 60px rgba(0, 0, 0, 0.18),
-          inset 0 1px 0 rgba(255, 255, 255, 0.03);
-      }
-
-      .service-detail[hidden] {
-        display: none;
-      }
-
-      .service-detail.is-active {
-        display: grid;
-        animation: service-detail-in 220ms ease;
-      }
-
-      .service-detail .mini-label {
-        margin-bottom: 0;
-      }
-
-      .service-detail h3 {
-        margin: 0;
-        max-width: min(16ch, 100%);
-        font-size: clamp(1.7rem, 4vw, 2.5rem);
-        line-height: 0.96;
-        font-weight: 600;
-        text-wrap: balance;
-        hyphens: auto;
-        overflow-wrap: anywhere;
-      }
-
-      .service-detail p {
-        margin: 0;
-        max-width: 38rem;
-        color: var(--muted-strong);
-        font-size: clamp(1rem, 1.7vw, 1.08rem);
-        line-height: 1.8;
-      }
-
-      .service-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.65rem;
-        margin-top: 0.3rem;
-      }
-
-      .service-chip {
-        display: inline-flex;
-        align-items: center;
-        min-height: 2.05rem;
-        padding: 0.42rem 0.8rem;
-        border: 1px solid rgba(255, 255, 255, 0.09);
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.025);
-        color: var(--muted-strong);
-        font-size: 0.82rem;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-      }
-
-      @keyframes service-detail-in {
-        from {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .mini-label {
-        display: inline-block;
-        margin-bottom: 0.7rem;
-        color: var(--accent);
-        font-size: 0.76rem;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .note strong,
-      .text-block h3 {
-        display: block;
-        margin: 0 0 0.7rem;
-        font-size: 1.28rem;
-        font-weight: 600;
-        line-height: 1.15;
-      }
-
-      .note p,
-      .text-block p,
-      .section-heading p,
-      .closing p,
-      .site-footer__inner {
-        color: var(--muted);
-        line-height: 1.75;
-      }
-
-      .section-heading {
-        display: grid;
-        gap: 0.7rem;
-        max-width: 44rem;
-        margin-bottom: 2.3rem;
-      }
-
-      .section-heading h2,
-      .closing strong {
-        margin: 0;
-        font-size: clamp(2rem, 4.6vw, 3.5rem);
-        line-height: 0.98;
-        font-weight: 600;
-        text-wrap: balance;
-      }
-
-      .section-heading p,
-      .closing p {
-        margin: 0;
-        max-width: 42rem;
-      }
-
-      .text-block h3 {
-        font-size: 1.36rem;
-      }
-
-      .closing {
-        display: grid;
-        gap: 1rem;
-      }
-
-      .site-footer {
-        padding: 0 0 2rem;
-        transition: filter 220ms ease, opacity 220ms ease;
-      }
-
-      body.is-menu-open main,
-      body.is-menu-open .site-footer {
-        filter: blur(3px) brightness(0.4);
-        opacity: 0.58;
-      }
-
-      .site-footer__inner {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-        padding-top: 1.25rem;
-        border-top: 1px solid var(--line);
-        font-size: 0.94rem;
-      }
-
-      .site-footer__inner strong {
-        color: var(--text);
-        font-weight: 600;
-      }
-
-      @media (min-width: 820px) {
-        .hero-grid {
-          gap: 2.6rem;
-        }
-
-        .hero-notes {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 2.4rem;
-          max-width: 58rem;
-        }
-
-        .services-shell {
-          grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-          gap: 2.2rem;
-          align-items: stretch;
-        }
-
-        .service-display {
-          display: grid;
-          height: 100%;
-        }
-
-        .service-detail.is-active {
-          min-height: 100%;
-          align-content: center;
-          justify-items: center;
-          text-align: center;
-        }
-
-        .service-detail.is-active .service-chips {
-          justify-content: center;
-        }
-
-        .founders-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 2.2rem;
-        }
-      }
-
-      @media (max-width: 819px) {
-        .site-header__inner {
-          min-height: 72px;
-          padding: 0.8rem 0;
-          align-items: stretch;
-        }
-
-        .site-header__bar {
-          width: 100%;
-          justify-content: space-between;
-        }
-
-        .brand-lockup {
-          min-width: 0;
-        }
-
-        .nav-toggle {
-          display: inline-flex;
-          flex: 0 0 auto;
-        }
-
-        .nav-links {
-          position: fixed;
-          inset: 0;
-          z-index: 1;
-          display: flex;
-          align-items: flex-start;
-          justify-content: flex-start;
-          padding: calc(var(--header-offset, 96px) + 0.85rem) 1rem 1rem;
-          background:
-            radial-gradient(circle at top, rgba(92, 155, 240, 0.12), transparent 34%),
-            linear-gradient(180deg, rgba(2, 4, 8, 0.72), rgba(4, 7, 12, 0.82));
-          backdrop-filter: blur(16px) saturate(118%);
-          -webkit-backdrop-filter: blur(16px) saturate(118%);
-          opacity: 0;
-          visibility: hidden;
-          pointer-events: none;
-          transition:
-            opacity 180ms ease,
-            visibility 180ms ease;
-        }
-
-        .nav-links.is-open {
-          opacity: 1;
-          visibility: visible;
-          pointer-events: auto;
-        }
-
-        .nav-links__panel {
-          display: grid;
-          width: 100%;
-          gap: 0.12rem;
-          padding: 1rem;
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          border-radius: 24px;
-          background:
-            linear-gradient(180deg, rgba(92, 155, 240, 0.09), rgba(255, 255, 255, 0)),
-            rgba(11, 14, 20, 0.94);
-          box-shadow:
-            0 24px 60px rgba(0, 0, 0, 0.3),
-            inset 0 1px 0 rgba(255, 255, 255, 0.04);
-          opacity: 0;
-          transform: translateY(-10px) scale(0.985);
-          transition:
-            opacity 180ms ease,
-            transform 220ms ease;
-        }
-
-        .nav-links.is-open .nav-links__panel {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-
-        .nav-links a {
-          display: block;
-          width: 100%;
-          padding: 0.72rem 0;
-        }
-
-        .hero {
-          padding-top: 2.25rem;
-        }
-
-        .services-shell {
-          display: block;
-        }
-
-        .services-nav {
-          gap: 0.75rem;
-        }
-
-        .service-display {
-          display: none;
-        }
-
-        .service-entry {
-          border: 1px solid rgba(255, 255, 255, 0.05);
-          border-radius: 22px;
-          background:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0)),
-            rgba(255, 255, 255, 0.01);
-          overflow: hidden;
-          transition:
-            border-color 180ms ease,
-            background 180ms ease,
-            box-shadow 180ms ease;
-        }
-
-        .service-entry.is-active {
-          border-color: rgba(92, 155, 240, 0.28);
-          background:
-            linear-gradient(180deg, rgba(92, 155, 240, 0.1), rgba(255, 255, 255, 0)),
-            rgba(255, 255, 255, 0.025);
-          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-        }
-
-        .service-option,
-        .service-option.is-active {
-          width: 100%;
-          border: 0;
-          border-radius: 0;
-          background: transparent;
-          box-shadow: none;
-          transform: none;
-        }
-
-        .service-option {
-          padding: 0.78rem 2.45rem 0.82rem 0.88rem;
-        }
-
-        .service-option:hover,
-        .service-option:focus-visible {
-          background: transparent;
-        }
-
-        .service-mobile-detail:not([hidden]) {
-          display: grid;
-          gap: 0.95rem;
-          padding: 0.72rem 0.88rem 0.92rem;
-          border-top: 1px solid rgba(255, 255, 255, 0.06);
-          animation: service-detail-in 220ms ease;
-        }
-
-        .service-mobile-detail .service-chips {
-          margin-top: 0;
-        }
-      }
-
-      @media (max-width: 560px) {
-        main {
-          padding-top: 1.4rem;
-        }
-
-        .services-nav {
-          gap: 0.55rem;
-        }
-
-        .service-option {
-          padding: 0.66rem 2.1rem 0.72rem 0.82rem;
-        }
-
-        .service-option__top {
-          top: 0.42rem;
-          right: 0.7rem;
-        }
-
-        .service-option__title {
-          font-size: 1rem;
-        }
-
-        .service-detail {
-          padding: 1.15rem 1rem 1.2rem;
-          border-radius: 22px;
-        }
-
-        .service-detail h3 {
-          font-size: 1.5rem;
-        }
-
-        .service-entry {
-          border-radius: 18px;
-        }
-
-        .service-mobile-detail:not([hidden]) {
-          padding: 0.66rem 0.82rem 0.82rem;
-        }
-
-        .service-mobile-detail h3 {
-          font-size: 1.18rem;
-        }
-
-        h1 {
-          font-size: 2.35rem;
-        }
-
-        .section {
-          padding: 3.5rem 0;
-        }
-
-        .hero {
-          padding-bottom: 4rem;
-        }
-
-        .site-footer__inner {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        *,
-        *::before,
-        *::after {
-          animation: none !important;
-          transition: none !important;
-        }
-      }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="TZS begleitet kleine und mittelständische Unternehmen bei KI-Strategie, Automatisierung und moderner IT-Transformation.">
+    <title>TZS | KI- und IT-Beratung</title>
   </head>
   <body>
-    <header class="site-header">
-      <div class="page-shell site-header__inner">
-        <div class="site-header__bar">
-          <a class="brand-lockup" href="index.html" aria-label="TZS Startseite">
-            <span class="brand-mark">
-              <img
-                src="assets/logo/TZS_logo_dark_noBack.png"
-                alt="TZS Logo"
-                width="1024"
-                height="1024"
-              />
-            </span>
-            <span class="brand-copy">
-              <strong>TZS</strong>
-              <span>Tschöpe Zinßer Solutions</span>
-            </span>
-          </a>
+    <main>
+      <section>
+        <p>Ganzheitliche Beratung für Ihren KI-Rollout</p>
+        <h1>KI-Rollout im Mittelstand, von der Strategie bis zur Umsetzung.</h1>
+        <p>TZS identifiziert passende KI-Einsatzfelder, entwickelt tragfähige Lösungen und begleitet ihre Einführung in den Arbeitsalltag. Strategie, Technologie und Umsetzung werden dabei zusammen gedacht.</p>
+        <p><a href="mailto:kontakt@tzs.ai?subject=Erstgespräch%20anfragen">Erstgespräch anfragen</a></p>
+      </section>
 
-          <button
-            class="nav-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="site-navigation"
-            aria-label="Navigation öffnen"
-          >
-            <span class="nav-toggle__line"></span>
-            <span class="nav-toggle__line"></span>
-            <span class="nav-toggle__line"></span>
-          </button>
-        </div>
+      <section aria-labelledby="ausgangslage-heading">
+        <h2 id="ausgangslage-heading">Typische Ausgangslagen</h2>
+        <p>KI stiftet dann Nutzen, wenn sie einen konkreten Engpass im Arbeitsalltag löst.</p>
+        <ul>
+          <li>Die Einarbeitung neuer Mitarbeitender beansprucht viel Zeit.</li>
+          <li>Unternehmenswissen ist verteilt und schwer zugänglich.</li>
+          <li>Wiederkehrende Aufgaben binden unnötig Ressourcen.</li>
+          <li>Sensible Daten begrenzen den Einsatz öffentlicher KI-Dienste.</li>
+        </ul>
+      </section>
 
-        <nav class="nav-links" id="site-navigation" aria-label="Seitennavigation">
-          <div class="nav-links__panel">
-            <a href="index.html" aria-current="page">Home</a>
-            <a href="founders.html">Gründer</a>
-          </div>
-        </nav>
-      </div>
-    </header>
+      <section id="leistungen">
+        <h2>Leistungen</h2>
+        <p>Von der ersten Potenzialanalyse bis zur produktiven KI-Anwendung.</p>
+        <p>Wir schaffen Klarheit, priorisieren Vorhaben und setzen Lösungen um. Diese Leistungen beschreiben, wie wir Sie auf dem Weg zu einer produktiven KI-Anwendung begleiten.</p>
 
-    <main id="top">
-      <div class="page-shell">
-        <section class="hero" aria-labelledby="hero-heading">
-          <div class="hero-grid">
-            <div class="hero-copy">
-              <span class="eyebrow">AI / IT Consulting</span>
-              <h1 id="hero-heading">
-                <span class="hero-heading__line">Präzise denken.</span>
-                <span class="hero-heading__line">Wirksam umsetzen.</span>
-              </h1>
-              <p class="lead">
-                TZS begleitet kleine und mittelständische Unternehmen bei
-                KI-Strategie, Automatisierung und moderner IT-Transformation.
-                Präzise in der Analyse, pragmatisch in der Umsetzung.
-              </p>
+        <article>
+          <h3>Sichere KI mit voller Datenkontrolle</h3>
+          <p>Wir entwickeln KI-Lösungen, mit denen Sie sensible Daten nutzen können, ohne die Kontrolle über Informationen oder Systeme abzugeben. Die Daten bleiben dabei in Ihrem Verantwortungsbereich.</p>
+          <ul>
+            <li>Datenschutz</li>
+            <li>Datenkontrolle</li>
+            <li>Eigene Umgebung</li>
+          </ul>
+        </article>
 
-              <div class="hero-actions">
-                <a class="button button--primary" href="#leistungen">
-                  Leistungen ansehen
-                </a>
-                <a class="button button--secondary" href="founders.html">
-                  Gründer
-                </a>
-              </div>
-            </div>
+        <article>
+          <h3>Wissens-Datenbanken</h3>
+          <p>Wir erschließen interne Dokumentation, Abläufe und Fachwissen so, dass Mitarbeitende Fragen in natürlicher Sprache stellen und verlässliche Antworten schnell finden können.</p>
+          <ul>
+            <li>Schnelle Antworten</li>
+            <li>Weniger Suchaufwand</li>
+            <li>Wissen verfügbar</li>
+          </ul>
+        </article>
 
-            <aside class="hero-notes" aria-label="Profil von TZS">
-              <div class="note">
-                <span class="mini-label">Ansatz</span>
-                <strong>Strategie und Umsetzung in einem Bild</strong>
-                <p>
-                  AI und IT werden nicht getrennt gedacht, sondern als
-                  zusammenhängende Veränderung im Unternehmen.
-                </p>
-              </div>
+        <article>
+          <h3>KI-Assistenten für Kunden und Teams</h3>
+          <p>Wir entwickeln digitale Assistenten, die Kunden beraten, Anfragen schneller beantworten und interne Teams im Arbeitsalltag entlasten.</p>
+          <ul>
+            <li>Beratung</li>
+            <li>Schnellere Antworten</li>
+            <li>Entlastung</li>
+          </ul>
+        </article>
 
-              <div class="note">
-                <span class="mini-label">Fokus</span>
-                <strong>Für KMU mit klarem Umsetzungsanspruch</strong>
-                <p>
-                  Weniger Theorie, mehr belastbare Prioritäten,
-                  Architekturentscheidungen und realistische nächste Schritte.
-                </p>
-              </div>
-            </aside>
-          </div>
-        </section>
+        <article>
+          <h3>KI-Potenzialanalyse</h3>
+          <p>Gemeinsam analysieren wir Ihre Prozesse und Rahmenbedingungen. So wird klar, wo KI echten Nutzen stiftet und womit Sie sinnvoll starten können.</p>
+          <ul>
+            <li>Klarheit</li>
+            <li>Priorisierung</li>
+            <li>Sicher entscheiden</li>
+          </ul>
+        </article>
 
-        <section class="section" id="leistungen" aria-labelledby="leistungen-heading">
-          <div class="section-heading">
-            <span class="eyebrow">Leistungen</span>
-            <h2 id="leistungen-heading">
-              Von der Potenzialanalyse bis zur produktiven KI-Anwendung.
-            </h2>
-            <p>
-              TZS hilft Unternehmen dabei, sinnvolle KI-Einsatzfelder zu
-              erkennen, Prozesse gezielt zu verbessern und aus Ideen schnell
-              nutzbare Lösungen zu machen.
-            </p>
-          </div>
+        <article>
+          <h3>Dokumenten-Automatisierung</h3>
+          <p>Wir reduzieren manuellen Aufwand bei Rechnungen, Angeboten, Formularen und Verträgen, damit Informationen schneller dort ankommen, wo sie gebraucht werden.</p>
+          <ul>
+            <li>Weniger Handarbeit</li>
+            <li>Schnellere Bearbeitung</li>
+            <li>Mehr Effizienz</li>
+          </ul>
+        </article>
 
-          <div class="services-shell">
-            <div class="services-nav" aria-label="Leistungsbereiche"></div>
-            <div class="service-display"></div>
-          </div>
-        </section>
-      </div>
+      </section>
+
+      <section aria-labelledby="plattform-heading">
+        <h2 id="plattform-heading">Bausteine unserer Umsetzung</h2>
+        <p>Diese Bausteine sind keine Produkte von der Stange. Wir wählen und kombinieren sie passend zu Ihren Prozessen, Ihrer Datenlage und Ihren Sicherheitsanforderungen. Nicht jedes Projekt braucht alle Komponenten.</p>
+
+        <article>
+          <h3>Chat</h3>
+          <img src="assets/images/chat.png" alt="Beispiel eines KI-Chats" width="120">
+          <p>Ein sicherer Arbeitsbereich für Fragen, Entwürfe, Zusammenfassungen und Analysen mit passenden KI-Modellen.</p>
+        </article>
+
+        <article>
+          <h3>Agents</h3>
+          <img src="assets/images/agents.png" alt="Beispiel eines KI-Agenten" width="120">
+          <p>KI-Agenten übernehmen wiederkehrende Aufgaben, bereiten Informationen auf und unterstützen Teams in klar abgegrenzten Prozessen.</p>
+        </article>
+
+        <article>
+          <h3>Knowledge</h3>
+          <img src="assets/images/knowledge.png" alt="Beispiel einer Wissensdatenbank" width="120">
+          <p>Interne Dokumente und Fachwissen werden durchsuchbar, damit Mitarbeitende verlässliche Antworten in natürlicher Sprache erhalten.</p>
+        </article>
+
+        <article>
+          <h3>Workflow</h3>
+          <img src="assets/images/workflow.png" alt="Beispiel eines automatisierten Workflows" width="120">
+          <p>Wiederkehrende Abläufe werden mit KI und bestehenden Systemen verbunden, von der Anfrage bis zur Übergabe an das Zielsystem.</p>
+        </article>
+
+        <article>
+          <h3>API</h3>
+          <img src="assets/images/api.png" alt="Beispiel einer API-Anbindung" width="120">
+          <p>KI-Funktionen werden über Schnittstellen in bestehende Anwendungen, Datenquellen und Prozesse integriert.</p>
+        </article>
+      </section>
+
+      <section id="anwendungen">
+        <h2>Anwendungsbeispiele</h2>
+        <p>So werden Leistungen und Bausteine zu konkreten Lösungen für Ihren Arbeitsalltag.</p>
+
+        <article>
+          <h3>Schnelleres Onboarding</h3>
+          <p>Neue Mitarbeitende finden schneller in Prozesse, Regeln und Fachwissen. Ein KI-Assistent beantwortet Fragen im Arbeitskontext und verkürzt die Zeit bis zur sicheren Mitarbeit.</p>
+        </article>
+
+        <article>
+          <h3>Unternehmenswissen sofort verfügbar</h3>
+          <p>Dokumente, Richtlinien und Fachwissen werden zentral durchsuchbar. Teams erhalten nachvollziehbare Antworten, ohne sich durch verstreute Dateien und komplexe Confluence-Strukturen arbeiten zu müssen.</p>
+        </article>
+
+        <article>
+          <h3>Sensible Fachbereiche sicher unterstützen</h3>
+          <p>Für juristische, medizinische und andere sensible Anwendungsfälle entwickeln wir Lösungen mit passender Datenkontrolle und einer geeigneten Betriebsumgebung, etwa lokalem oder eigenem Hosting. So bleiben vertrauliche Informationen in Ihrem Verantwortungsbereich.</p>
+        </article>
+      </section>
+
+      <section id="gruender">
+        <h2>Die Gründer</h2>
+        <img src="assets/images/founder.png" alt="Dr. Martin Tschöpe und Dr. Mario Zinßer" width="360">
+        <p>TZS verbindet wissenschaftliche Tiefe, langjährige Softwareentwicklung und praxisnahe KI-Umsetzung.</p>
+
+        <article>
+          <h3>Dr. Martin Tschöpe</h3>
+          <p>KI-Strategie, Systemarchitektur und belastbare Softwarelösungen.</p>
+          <h4>Schwerpunkte</h4>
+          <ul>
+            <li>KI-Strategie und technische Machbarkeit</li>
+            <li>Systemarchitektur und sichere Umsetzung</li>
+            <li>Wissenschaftliches Rechnen und maschinelles Lernen</li>
+          </ul>
+          <details>
+            <summary>Werdegang und Veröffentlichungen</summary>
+            <ul>
+              <li>Frühe KI-Arbeit bereits im Studium: 2018 Forschung zu Neural Networks an der Universität Stuttgart.</li>
+              <li>Wissenschaftliche Stationen in Physik und theoretischer Chemie mit Fokus auf Simulation, Modellierung und algorithmische Verfahren.</li>
+              <li>Arbeit an maschinellem Lernen und datengetriebenen Ansätzen, um komplexe Systeme rechnerisch zu analysieren und praktisch nutzbar zu machen.</li>
+              <li>Entwicklung und Erweiterung wissenschaftlicher Software für Simulation, Auswertung und technisch präzise Berechnungen.</li>
+              <li>2020 Mitautor einer Veröffentlichung zur Nutzung von Neural Networks für dynamische Modelle und wissenschaftliche Vorhersagen.</li>
+              <li>Heute liegt sein Fokus auf KI-Strategie, technischer Machbarkeit, Systemarchitektur und der Umsetzung robuster KI-Lösungen im Unternehmenskontext.</li>
+              <li>Langjährige Erfahrung darin, komplexe fachliche Fragestellungen in saubere, belastbare und nachvollziehbare Software zu überführen.</li>
+            </ul>
+          </details>
+          <p><a href="https://www.linkedin.com/in/martintschoepe/" rel="noreferrer">LinkedIn</a></p>
+        </article>
+
+        <article>
+          <h3>Dr. Mario Zinßer</h3>
+          <p>Praxisnahe KI-Anwendungen, Produktentwicklung und operative Umsetzung.</p>
+          <h4>Schwerpunkte</h4>
+          <ul>
+            <li>KI-Modelle und Data Science</li>
+            <li>Produkt- und Softwareentwicklung</li>
+            <li>Prozessoptimierung und Einführung im Arbeitsalltag</li>
+          </ul>
+          <details>
+            <summary>Werdegang</summary>
+            <ul>
+              <li>2023 bis 2025 Head of Research and Development bei TRIQ: Teamleitung und Prozessoptimierung im Bereich Data Science, Entwicklung von KI-Modellen mittels Python und mobile Produktentwicklung.</li>
+              <li>2019 bis 2022 Promotion am KIT: Entwicklung einer Simulationssoftware für photovoltaische Systeme.</li>
+              <li>Seit 14 Jahren Software- und KI-Erfahrung in Forschung, Simulationssoftware und Produktentwicklung.</li>
+              <li>Mehrere Jahre in Forschung und wissenschaftlicher Softwareentwicklung mit Fokus auf Modellierung, Datenanalyse und technische Systeme.</li>
+              <li>Starker Fokus auf praxisnahe KI-Anwendungen, Produktumsetzung und Lösungen, die im Arbeitsalltag bestehen.</li>
+            </ul>
+          </details>
+          <p><a href="https://www.linkedin.com/in/mario-zinsser/" rel="noreferrer">LinkedIn</a> <a href="https://mario-zinsser.com" rel="noreferrer">Website</a></p>
+        </article>
+      </section>
+
+      <section id="kontakt">
+        <h2>Bereit für den nächsten sinnvollen KI-Schritt?</h2>
+        <p>In einem unverbindlichen Erstgespräch ordnen wir mögliche Einsatzfelder, Risiken und einen realistischen Startpunkt gemeinsam ein.</p>
+        <p><a href="mailto:kontakt@tzs.ai?subject=Erstgespräch%20anfragen">Erstgespräch anfragen</a></p>
+        <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutzerklärung</a></p>
+      </section>
     </main>
-
-    <footer class="site-footer">
-      <div class="page-shell site-footer__inner">
-        <strong>TZS</strong>
-        <span>Tschöpe Zinßer Solutions</span>
-      </div>
-    </footer>
-
-    <script>
-      (() => {
-        const siteHeader = document.querySelector(".site-header");
-        const navToggle = document.querySelector(".nav-toggle");
-        const navLinks = document.querySelector(".nav-links");
-        const navPanel = navLinks?.querySelector(".nav-links__panel");
-
-        if (!siteHeader || !navToggle || !navLinks || !navPanel) {
-          return;
-        }
-
-        const mobileNavigation = window.matchMedia("(max-width: 819px)");
-        const syncHeaderOffset = () => {
-          document.documentElement.style.setProperty(
-            "--header-offset",
-            `${siteHeader.offsetHeight}px`
-          );
-        };
-
-        const setMenuOpen = (isOpen) => {
-          navToggle.setAttribute("aria-expanded", String(isOpen));
-          navToggle.setAttribute(
-            "aria-label",
-            isOpen ? "Navigation schließen" : "Navigation öffnen"
-          );
-          navLinks.classList.toggle("is-open", isOpen);
-          document.body.classList.toggle("is-menu-open", isOpen);
-        };
-
-        const closeMenu = () => {
-          setMenuOpen(false);
-        };
-
-        navToggle.addEventListener("click", () => {
-          if (!mobileNavigation.matches) {
-            return;
-          }
-
-          const isOpen = navToggle.getAttribute("aria-expanded") === "true";
-          setMenuOpen(!isOpen);
-        });
-
-        navLinks.addEventListener("click", (event) => {
-          if (mobileNavigation.matches && event.target === navLinks) {
-            closeMenu();
-          }
-        });
-
-        document.addEventListener("pointerdown", (event) => {
-          if (!mobileNavigation.matches) {
-            return;
-          }
-
-          const isOpen = navToggle.getAttribute("aria-expanded") === "true";
-
-          if (!isOpen) {
-            return;
-          }
-
-          const target = event.target;
-
-          if (navPanel.contains(target) || navToggle.contains(target)) {
-            return;
-          }
-
-          closeMenu();
-        });
-
-        navLinks.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", () => {
-            if (mobileNavigation.matches) {
-              closeMenu();
-            }
-          });
-        });
-
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") {
-            closeMenu();
-          }
-        });
-
-        window.addEventListener("scroll", closeMenu, { passive: true });
-
-        const handleViewportChange = (event) => {
-          if (!event.matches) {
-            closeMenu();
-          }
-        };
-
-        if (typeof mobileNavigation.addEventListener === "function") {
-          mobileNavigation.addEventListener("change", handleViewportChange);
-        } else {
-          mobileNavigation.addListener(handleViewportChange);
-        }
-
-        window.addEventListener("resize", syncHeaderOffset);
-        syncHeaderOffset();
-        closeMenu();
-      })();
-
-      (() => {
-        const servicesSection = document.querySelector("#leistungen");
-
-        if (!servicesSection) {
-          return;
-        }
-
-        const services = [
-          {
-            id: "llm",
-            index: "01",
-            title: "Sichere KI mit voller Datenkontrolle",
-            label: "Sicherheit",
-            description:
-              "Wir schaffen KI-Lösungen, mit denen Ihr Unternehmen sensible Daten sicher nutzen kann, ohne die Kontrolle über Informationen und Systeme abzugeben, indem sensible Daten im eigenen Verantwortungsbereich bleiben.",
-            chips: ["Datenschutz", "Datenkontrolle", "Eigene Umgebung"],
-          },
-          {
-            id: "rag",
-            index: "02",
-            title: "Wissens-Datenbanken",
-            label: "Wissen",
-            description:
-              "Wir machen interne Dokumentation, Abläufe und Fachwissen so nutzbar, dass Mitarbeitende Fragen in natürlicher Sprache stellen können und Antworten schnell finden.",
-            chips: ["Schnelle Antworten", "Weniger Suchaufwand", "Wissen verfügbar"],
-          },
-          {
-            id: "tools",
-            index: "03",
-            title: "Individuelle Software",
-            label: "Software",
-            description:
-              "Wir entwickeln schlanke Anwendungen, die genau auf Ihren Ablauf passen und dort Zeit sparen, wo Standardsoftware unnötig kompliziert ist.",
-            chips: ["Passgenau", "Schnellere Abläufe", "Weniger Umwege"],
-          },
-          {
-            id: "chatbots",
-            index: "04",
-            title: "KI-Assistenten für Kunden und Teams",
-            label: "Assistenz",
-            description:
-              "Wir entwickeln digitale Assistenten, die Kunden beraten, Anfragen schneller beantworten und interne Teams im Alltag entlasten.",
-            chips: ["Beratung", "Schnellere Antworten", "Entlastung"],
-          },
-          {
-            id: "analyse",
-            index: "05",
-            title: "KI-Potentialanylse",
-            label: "Strategie",
-            description:
-              "Gemeinsam mit Ihnen als Unternehmer schauen wir uns Ihr Unternehmen an und analysieren, wo KI in Ihrem Unternehmen echten Nutzen bringt und womit Sie sinnvoll starten sollten.",
-            chips: ["Klarheit", "Priorisierung", "Sicher entscheiden"],
-          },
-          {
-            id: "dokumente",
-            index: "06",
-            title: "Dokumenten-Automatisierung",
-            label: "Abläufe",
-            description:
-              "Wir reduzieren manuellen Aufwand bei Rechnungen, Angeboten, Formularen oder Verträgen und sorgen dafür, dass Informationen schneller dort ankommen, wo sie gebraucht werden.",
-            chips: ["Weniger Handarbeit", "Schnellere Bearbeitung", "Mehr Effizienz"],
-          },
-          {
-            id: "schulungen",
-            index: "07",
-            title: "Schulungen",
-            label: "Schulung",
-            description:
-              "Wir machen Führungskräfte und Teams fit für den sinnvollen Einsatz von KI, damit aus Unsicherheit konkrete Handlungssicherheit wird.",
-            chips: ["Verständnis", "Sicherheit", "Umsetzung"],
-          },
-        ];
-
-        const servicesNav = servicesSection.querySelector(".services-nav");
-        const servicesDisplay = servicesSection.querySelector(".service-display");
-
-        if (!servicesNav || !servicesDisplay) {
-          return;
-        }
-
-        const renderChips = (chips) =>
-          chips.map((chip) => `<span class="service-chip">${chip}</span>`).join("");
-
-        const renderNavEntry = (service, isActive) => `
-          <div class="service-entry${isActive ? " is-active" : ""}">
-            <button
-              class="service-option${isActive ? " is-active" : ""}"
-              type="button"
-              data-service="${service.id}"
-              aria-controls="service-${service.id}"
-              aria-pressed="${isActive}"
-              aria-expanded="${isActive}"
-            >
-              <span class="service-option__top">
-                <span class="service-option__index">${service.index}</span>
-              </span>
-              <span class="service-option__title">${service.title}</span>
-            </button>
-            <div class="service-mobile-detail"${isActive ? "" : " hidden"}>
-              <span class="mini-label">${service.label}</span>
-              <h3>${service.title}</h3>
-              <p>${service.description}</p>
-              <div class="service-chips" aria-label="Schwerpunkte">${renderChips(service.chips)}</div>
-            </div>
-          </div>
-        `;
-
-        const renderPanel = (service, isActive) => `
-          <article
-            class="service-detail${isActive ? " is-active" : ""}"
-            id="service-${service.id}"
-            data-service-panel="${service.id}"
-            ${isActive ? "" : "hidden"}
-          >
-            <span class="mini-label">${service.label}</span>
-            <h3>${service.title}</h3>
-            <p>${service.description}</p>
-            <div class="service-chips" aria-label="Schwerpunkte">${renderChips(service.chips)}</div>
-          </article>
-        `;
-
-        servicesNav.innerHTML = services
-          .map((service, index) => renderNavEntry(service, index === 0))
-          .join("");
-        servicesDisplay.innerHTML = services
-          .map((service, index) => renderPanel(service, index === 0))
-          .join("");
-
-        const entries = [...servicesSection.querySelectorAll(".service-entry")];
-        const options = [...servicesSection.querySelectorAll(".service-option")];
-        const panels = [...servicesSection.querySelectorAll(".service-detail")];
-        const initialService = services[0]?.id;
-        const serviceIds = new Set(services.map((service) => service.id));
-        let activeServiceId = initialService;
-
-        const setActiveService = (serviceId) => {
-          const nextServiceId = serviceIds.has(serviceId) ? serviceId : activeServiceId;
-
-          if (!nextServiceId) {
-            return;
-          }
-
-          activeServiceId = nextServiceId;
-
-          entries.forEach((entry) => {
-            const option = entry.querySelector(".service-option");
-            const mobileDetail = entry.querySelector(".service-mobile-detail");
-            const isActive = option?.dataset.service === nextServiceId;
-
-            entry.classList.toggle("is-active", isActive);
-
-            if (option) {
-              option.classList.toggle("is-active", isActive);
-              option.setAttribute("aria-pressed", String(isActive));
-              option.setAttribute("aria-expanded", String(isActive));
-            }
-
-            if (mobileDetail) {
-              mobileDetail.hidden = !isActive;
-            }
-          });
-
-          panels.forEach((panel) => {
-            const isActive = panel.dataset.servicePanel === nextServiceId;
-            panel.classList.toggle("is-active", isActive);
-            panel.hidden = !isActive;
-          });
-        };
-
-        options.forEach((option) => {
-          option.addEventListener("click", () => {
-            const serviceId = option.dataset.service;
-
-            if (!serviceId) {
-              return;
-            }
-
-            setActiveService(serviceId);
-          });
-        });
-
-        if (activeServiceId) {
-          setActiveService(activeServiceId);
-        }
-      })();
-    </script>
   </body>
 </html>
