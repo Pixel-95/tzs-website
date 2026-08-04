@@ -6,6 +6,7 @@ document.documentElement.classList.add("js");
 const initialiseNavigation = () => {
   const toggle = document.querySelector(".nav-toggle");
   const navigation = document.querySelector(".site-nav");
+  const brand = document.querySelector(".brand");
 
   if (!toggle || !navigation) {
     return;
@@ -28,6 +29,18 @@ const initialiseNavigation = () => {
     }
   });
 
+  brand?.addEventListener("click", close);
+
+  document.addEventListener("click", (event) => {
+    if (
+      event.target instanceof Node &&
+      !toggle.contains(event.target) &&
+      !navigation.contains(event.target)
+    ) {
+      close();
+    }
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       close();
@@ -39,6 +52,16 @@ const initialiseNavigation = () => {
       close();
     }
   });
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (window.innerWidth <= MOBILE_BREAKPOINT) {
+        close();
+      }
+    },
+    { passive: true },
+  );
 };
 
 const initialiseCarousel = (carousel) => {

@@ -595,9 +595,8 @@ p {
 
 .founder-intro img {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  height: auto;
   border-radius: var(--radius);
-  object-fit: cover;
 }
 
 .founder-intro > div > p:not(.eyebrow) {
