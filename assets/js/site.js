@@ -1,5 +1,6 @@
 const MOBILE_BREAKPOINT = 720;
 const SCROLL_EDGE_TOLERANCE = 4;
+const desktopMediaQuery = window.matchMedia(`(min-width: ${MOBILE_BREAKPOINT + 1}px)`);
 
 document.documentElement.classList.add("js");
 
@@ -64,23 +65,37 @@ const initialiseNavigation = () => {
   );
 };
 
-const initialiseCarousel = (carousel) => {
-  const track = carousel.querySelector("[data-carousel-track]");
-  const previousButton = carousel.querySelector("[data-carousel-prev]");
-  const nextButton = carousel.querySelector("[data-carousel-next]");
+const initialiseScrollJourney = (journey) => {
+  const sticky = journey.querySelector("[data-scroll-journey-sticky]");
+  const viewport = journey.querySelector("[data-scroll-journey-viewport]");
+  const track = journey.querySelector("[data-scroll-journey-track]");
+  const previousButton = journey.querySelector("[data-scroll-journey-prev]");
+  const nextButton = journey.querySelector("[data-scroll-journey-next]");
+  const contentShell = journey.closest(".shell");
 
-  if (!track || !previousButton || !nextButton) {
+  if (!sticky || !viewport || !track || !previousButton || !nextButton) {
     return null;
   }
 
+  let travelDistance = 0;
+  let animationFrame = 0;
+
   const updateButtons = () => {
+    if (desktopMediaQuery.matches) {
+      return;
+    }
+
     const endPosition = Math.max(0, track.scrollWidth - track.clientWidth);
     previousButton.disabled = track.scrollLeft <= SCROLL_EDGE_TOLERANCE;
     nextButton.disabled = track.scrollLeft >= endPosition - SCROLL_EDGE_TOLERANCE;
   };
 
   const scrollByCard = (direction) => {
-    const firstCard = track.querySelector(".carousel-card");
+    if (desktopMediaQuery.matches) {
+      return;
+    }
+
+    const firstCard = track.querySelector("article");
 
     if (!firstCard) {
       return;
@@ -95,17 +110,85 @@ const initialiseCarousel = (carousel) => {
   previousButton.addEventListener("click", () => scrollByCard(-1));
   nextButton.addEventListener("click", () => scrollByCard(1));
   track.addEventListener("scroll", updateButtons, { passive: true });
-  updateButtons();
 
-  return updateButtons;
+  const updatePosition = () => {
+    animationFrame = 0;
+
+    if (!desktopMediaQuery.matches || travelDistance === 0) {
+      return;
+    }
+
+    const stickyTop = Number.parseFloat(getComputedStyle(sticky).top) || 0;
+    const journeyTop = journey.getBoundingClientRect().top;
+    const progress = Math.min(1, Math.max(0, (stickyTop - journeyTop) / travelDistance));
+
+    track.style.setProperty("--scroll-journey-offset", `${-travelDistance * progress}px`);
+  };
+
+  const requestPositionUpdate = () => {
+    if (animationFrame === 0) {
+      animationFrame = window.requestAnimationFrame(updatePosition);
+    }
+  };
+
+  const measure = () => {
+    if (!desktopMediaQuery.matches) {
+      travelDistance = 0;
+      journey.style.removeProperty("--scroll-journey-height");
+      journey.style.removeProperty("--scroll-journey-sticky-height");
+      track.style.removeProperty("--scroll-journey-offset");
+      updateButtons();
+      return;
+    }
+
+    track.style.setProperty("--scroll-journey-offset", "0px");
+    const viewportRight = viewport.getBoundingClientRect().right;
+    const contentRight = contentShell?.getBoundingClientRect().right ?? viewportRight;
+    const endAlignmentOffset = Math.max(0, viewportRight - contentRight);
+    travelDistance = Math.max(
+      0,
+      Math.ceil(track.scrollWidth - viewport.clientWidth + endAlignmentOffset),
+    );
+    const stickyHeight = Math.ceil(sticky.offsetHeight);
+
+    journey.style.setProperty("--scroll-journey-sticky-height", `${stickyHeight}px`);
+    journey.style.setProperty(
+      "--scroll-journey-height",
+      `${stickyHeight + travelDistance}px`,
+    );
+    requestPositionUpdate();
+  };
+
+  const resizeObserver = new ResizeObserver(measure);
+  resizeObserver.observe(sticky);
+  resizeObserver.observe(viewport);
+
+  track.querySelectorAll("img").forEach((image) => {
+    image.addEventListener("load", measure, { once: true });
+  });
+
+  measure();
+
+  return {
+    measure,
+    updatePosition: requestPositionUpdate,
+  };
 };
 
 initialiseNavigation();
 
-const updateCarousels = [...document.querySelectorAll("[data-carousel]")]
-  .map(initialiseCarousel)
+const scrollJourneys = [...document.querySelectorAll("[data-scroll-journey]")]
+  .map(initialiseScrollJourney)
   .filter(Boolean);
 
-window.addEventListener("resize", () => {
-  updateCarousels.forEach((update) => update());
-});
+const updateScrollJourneys = () => {
+  scrollJourneys.forEach(({ updatePosition }) => updatePosition());
+};
+
+const measureScrollJourneys = () => {
+  scrollJourneys.forEach(({ measure }) => measure());
+};
+
+window.addEventListener("scroll", updateScrollJourneys, { passive: true });
+window.addEventListener("resize", measureScrollJourneys);
+desktopMediaQuery.addEventListener("change", measureScrollJourneys);

@@ -379,39 +379,34 @@ p {
   margin-top: 0.35em;
 }
 
-.carousel-section {
-  overflow: hidden;
-}
-
-.carousel {
-  position: relative;
+.scroll-journey {
   width: calc(100vw - max(var(--gutter), calc((100vw - var(--shell)) / 2)));
 }
 
-.carousel-track {
+.scroll-journey__sticky {
+  position: relative;
+}
+
+.scroll-journey__viewport {
+  overflow: clip;
+}
+
+.scroll-journey__track {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: calc((min(calc(100vw - (2 * var(--gutter))), var(--shell)) - 48px) / 3.16);
   gap: 24px;
   padding: 3px 3px 14px;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-behavior: smooth;
-  scroll-snap-type: inline mandatory;
-  scrollbar-width: none;
+  transform: translateX(var(--scroll-journey-offset, 0));
+  will-change: transform;
 }
 
-.carousel-track::-webkit-scrollbar {
-  display: none;
-}
-
-.carousel-card {
+.scroll-journey__track > article {
   position: relative;
   min-height: 520px;
   padding: clamp(26px, 3vw, 38px);
   overflow: hidden;
   border-radius: var(--radius);
-  scroll-snap-align: start;
 }
 
 .card--charcoal {
@@ -445,7 +440,7 @@ p {
   opacity: 0.62;
 }
 
-.carousel-card > p,
+.scroll-journey__track > article > p,
 .product-card > div > p {
   max-width: 32rem;
   color: currentColor;
@@ -520,15 +515,12 @@ p {
   object-position: center bottom;
 }
 
-.carousel-controls {
+.scroll-journey__controls {
   width: min(calc(100vw - (2 * var(--gutter))), var(--shell));
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 24px;
+  display: none;
 }
 
-.carousel-controls button {
+.scroll-journey__controls button {
   width: 46px;
   height: 46px;
   display: grid;
@@ -543,13 +535,24 @@ p {
   transition: background 150ms ease, opacity 150ms ease;
 }
 
-.carousel-controls button:hover:not(:disabled) {
+.scroll-journey__controls button:hover:not(:disabled) {
   background: #dcdcd6;
 }
 
-.carousel-controls button:disabled {
+.scroll-journey__controls button:disabled {
   opacity: 0.35;
   cursor: default;
+}
+
+@media (min-width: 721px) {
+  .scroll-journey {
+    height: var(--scroll-journey-height, auto);
+  }
+
+  .scroll-journey__sticky {
+    position: sticky;
+    top: calc((100vh - var(--scroll-journey-sticky-height, 0px)) / 2);
+  }
 }
 
 .use-case-list {
@@ -784,7 +787,7 @@ p {
     max-height: 640px;
   }
 
-  .carousel-track {
+  .scroll-journey__track {
     grid-auto-columns: calc((min(calc(100vw - (2 * var(--gutter))), var(--shell)) - 24px) / 2.16);
   }
 
@@ -871,17 +874,32 @@ p {
     margin-bottom: 42px;
   }
 
-  .carousel-track {
+  .scroll-journey__track {
     grid-auto-columns: calc((100vw - (2 * var(--gutter))) * 0.92);
     gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: inline mandatory;
+    scrollbar-width: none;
+    transform: none;
+    will-change: auto;
   }
 
-  .carousel-card {
+  .scroll-journey__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scroll-journey__track > article {
     min-height: 500px;
+    scroll-snap-align: start;
   }
 
-  .carousel-controls {
+  .scroll-journey__controls {
+    display: flex;
     justify-content: flex-start;
+    gap: 10px;
+    margin-top: 24px;
   }
 
   .use-case {
@@ -934,7 +952,7 @@ p {
 
 @media (prefers-reduced-motion: reduce) {
   html,
-  .carousel-track {
+  .scroll-journey__track {
     scroll-behavior: auto;
   }
 
