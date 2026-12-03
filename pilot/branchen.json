@@ -5,7 +5,7 @@
     "fuer": "für Steuerkanzleien",
     "ort": "in Ihrer Kanzlei",
     "betreff": "Pilotprojekt 2027 – Steuerkanzlei",
-    "einleitung": "Viele Kanzleien fragen sich, wie sie KI nutzen können, ohne die Verschwiegenheitspflicht zu gefährden. Wir richten KI so ein, dass Sie die Vorgaben des § 62a StBerG einhalten können – etwa als internes Wissenssystem für Kanzleihandbuch, Musterschreiben und Mandanteninformationen, ergänzend zu Ihrer Kanzleisoftware.",
+    "einleitung": "Viele Kanzleien fragen sich, wie sie KI nutzen können, ohne die Verschwiegenheitspflicht zu gefährden. Wir richten KI so ein, dass Sie die Vorgaben des § 62a StBerG einhalten können – etwa als internes Wissenssystem für Kanzleihandbuch, Musterschreiben und Mandanteninformationen, ergänzend zu Ihrer Kanzleisoftware.",
     "beispiele": [
       {
         "titel": "Kanzleiwissen auf Abruf",
@@ -35,7 +35,7 @@
       },
       {
         "titel": "Antwortvorschläge für Eigentümer und Mieter",
-        "text": "Für wiederkehrende Anfragen, etwa zu Hausordnung, Nebenkosten oder Schlüsseln, entstehen Antwortentwürfe. Die Entscheidung bleibt bei Ihrem Team."
+        "text": "Für wiederkehrende Anfragen, etwa zu Hausordnung, Nebenkosten oder Schlüsseln, entstehen Antwortentwürfe."
       },
       {
         "titel": "Vorbereitung der Eigentümerversammlung",
