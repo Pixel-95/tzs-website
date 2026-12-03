@@ -61,7 +61,7 @@ def main() -> None:
 
     for branche in json.loads(DATA.read_text(encoding="utf-8")):
         target = ROOT / f"pilot-{branche['slug']}.html"
-        target.write_text(render(template, branche), encoding="utf-8")
+        target.write_text(render(template, branche), encoding="utf-8", newline="\n")
         print(f"{target.relative_to(ROOT)}")
 
 

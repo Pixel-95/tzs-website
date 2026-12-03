@@ -49,11 +49,11 @@
     "fuer": "für Hotels und Gastgeber",
     "ort": "in Ihrem Haus",
     "betreff": "Pilotprojekt 2027 – Hotel und Gastgeber",
-    "einleitung": "Viele Gästeanfragen ähneln sich: Anreise, Parken, Arrangements, Hunde, Wellness-Zeiten. Ein KI-Assistent formuliert auf Basis Ihrer Hausinformationen Antwortvorschläge für E-Mail und WhatsApp, die Ihr Team nur noch prüft und abschickt.",
+    "einleitung": "Viele Gästeanfragen ähneln sich: Anreise, Parken, Arrangements, Hunde, Wellness-Zeiten. Ein KI-Assistent formuliert auf Basis Ihrer Hausinformationen Antwortvorschläge, die Ihr Team nur noch prüft und per E-Mail oder WhatsApp verschickt.",
     "beispiele": [
       {
         "titel": "Antworten auf Gästeanfragen",
-        "text": "Für Fragen zu Anreise, Parken, Hunden oder Wellness-Zeiten formuliert der Assistent auf Basis Ihrer Hausinformationen Antwortvorschläge für E-Mail und WhatsApp. Ihr Team prüft und schickt ab."
+        "text": "Für Fragen zu Anreise, Parken, Hunden oder Wellness-Zeiten formuliert der Assistent auf Basis Ihrer Hausinformationen Antwortvorschläge, die Ihr Team prüft und per E-Mail oder WhatsApp verschickt."
       },
       {
         "titel": "Angebote für Gruppen und Feiern",
