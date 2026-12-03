@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "steuer",
+    "branche": "Steuerkanzleien",
+    "fuer": "für Steuerkanzleien",
+    "ort": "in Ihrer Kanzlei",
+    "betreff": "Pilotprojekt 2027 – Steuerkanzlei",
+    "einleitung": "Viele Kanzleien fragen sich, wie sie KI nutzen können, ohne die Verschwiegenheitspflicht zu gefährden. Wir richten KI so ein, dass Sie die Vorgaben des § 62a StBerG einhalten können – etwa als internes Wissenssystem für Kanzleihandbuch, Musterschreiben und Mandanteninformationen, ergänzend zu Ihrer Kanzleisoftware.",
+    "beispiele": [
+      {
+        "titel": "Kanzleiwissen auf Abruf",
+        "text": "Ihr Team stellt Fragen zu internen Abläufen, Fristenregeln oder dem Kanzleihandbuch und erhält eine Antwort mit Verweis auf die Fundstelle in Ihren Unterlagen. Das hilft besonders bei der Einarbeitung neuer Mitarbeitender."
+      },
+      {
+        "titel": "Entwürfe für Mandantenschreiben",
+        "text": "Auf Basis Ihrer Musterschreiben entstehen Entwürfe, etwa für Belegnachforderungen oder Hinweise zu Gesetzesänderungen. Prüfung und Freigabe bleiben beim Berufsträger."
+      },
+      {
+        "titel": "Antworten auf wiederkehrende Rückfragen",
+        "text": "Für häufige Mandantenfragen, etwa zu Unterlagenlisten oder Abgabeterminen, schlägt der Assistent Antworten vor, die Ihr Team prüft und versendet."
+      }
+    ]
+  },
+  {
+    "slug": "hausverwaltung",
+    "branche": "Hausverwaltungen",
+    "fuer": "für Hausverwaltungen",
+    "ort": "in Ihrer Hausverwaltung",
+    "betreff": "Pilotprojekt 2027 – Hausverwaltung",
+    "einleitung": "Eigentümer- und Mieteranfragen wiederholen sich, die Antworten stecken in Teilungserklärungen, Beschlusssammlungen und Protokollen. Ein KI-Assistent findet diese Stellen in Sekunden und schlägt Antworten vor – die Entscheidung bleibt bei Ihrem Team.",
+    "beispiele": [
+      {
+        "titel": "Fundstellen in Sekunden",
+        "text": "Auf eine Frage wie „Darf in dieser Anlage eine Markise angebracht werden?“ findet der Assistent die passenden Stellen in Teilungserklärung, Gemeinschaftsordnung und Beschlusssammlung."
+      },
+      {
+        "titel": "Antwortvorschläge für Eigentümer und Mieter",
+        "text": "Für wiederkehrende Anfragen, etwa zu Hausordnung, Nebenkosten oder Schlüsseln, entstehen Antwortentwürfe. Die Entscheidung bleibt bei Ihrem Team."
+      },
+      {
+        "titel": "Vorbereitung der Eigentümerversammlung",
+        "text": "Der Assistent fasst frühere Protokolle und Beschlüsse zu einem Thema zusammen und erstellt aus Ihren Notizen einen ersten Protokollentwurf."
+      }
+    ]
+  },
+  {
+    "slug": "hotel",
+    "branche": "Hotels und Gastgeber",
+    "fuer": "für Hotels und Gastgeber",
+    "ort": "in Ihrem Haus",
+    "betreff": "Pilotprojekt 2027 – Hotel und Gastgeber",
+    "einleitung": "Viele Gästeanfragen ähneln sich: Anreise, Parken, Arrangements, Hunde, Wellness-Zeiten. Ein KI-Assistent formuliert auf Basis Ihrer Hausinformationen Antwortvorschläge für E-Mail und WhatsApp, die Ihr Team nur noch prüft und abschickt.",
+    "beispiele": [
+      {
+        "titel": "Antworten auf Gästeanfragen",
+        "text": "Für Fragen zu Anreise, Parken, Hunden oder Wellness-Zeiten formuliert der Assistent auf Basis Ihrer Hausinformationen Antwortvorschläge für E-Mail und WhatsApp. Ihr Team prüft und schickt ab."
+      },
+      {
+        "titel": "Angebote für Gruppen und Feiern",
+        "text": "Aus einer Anfrage und Ihren Arrangements und Preislisten entsteht ein Angebotsentwurf."
+      },
+      {
+        "titel": "Hauswissen für neue Kräfte",
+        "text": "Saisonkräfte und neue Mitarbeitende finden Abläufe an Rezeption und im Housekeeping schnell nach, auf Wunsch auch in anderen Sprachen."
+      }
+    ]
+  },
+  {
+    "slug": "planung",
+    "branche": "Architektur- und Ingenieurbüros",
+    "fuer": "für Architektur- und Ingenieurbüros",
+    "ort": "in Ihrem Büro",
+    "betreff": "Pilotprojekt 2027 – Architektur- und Ingenieurbüro",
+    "einleitung": "Projektarchive, Normen, Ausschreibungen und frühere Angebote enthalten viel Wissen, das im Alltag schwer auffindbar ist. Ein internes KI-Wissenssystem macht es durchsuchbar und unterstützt bei Angeboten und Berichten – ohne dass Bauherrendaten Ihr Haus verlassen.",
+    "beispiele": [
+      {
+        "titel": "Projektarchiv durchsuchen",
+        "text": "Auf eine Frage wie „Wie haben wir den Brandschutz beim Projekt X gelöst?“ liefert der Assistent die passenden Stellen aus früheren Projektunterlagen."
+      },
+      {
+        "titel": "Unterstützung bei Angeboten",
+        "text": "Der Assistent gleicht Ausschreibungsunterlagen mit Ihren früheren Angeboten und Leistungsbeschreibungen ab und erstellt einen ersten Entwurf."
+      },
+      {
+        "titel": "Protokolle und Berichte",
+        "text": "Aus Notizen einer Baubesprechung entsteht ein strukturierter Protokollentwurf in Ihrer gewohnten Form."
+      }
+    ]
+  },
+  {
+    "slug": "industrie",
+    "branche": "Kleine Industriebetriebe",
+    "fuer": "für kleine Industriebetriebe",
+    "ort": "in Ihrem Betrieb",
+    "betreff": "Pilotprojekt 2027 – Industriebetrieb",
+    "einleitung": "Technische Dokumentation, QM-Handbücher, Arbeitsanweisungen und Kundenanforderungen wachsen ständig. Ein internes KI-Wissenssystem beantwortet Fragen dazu aus Ihren eigenen Unterlagen und unterstützt bei Angeboten – Kundenzeichnungen und Betriebsgeheimnisse bleiben dabei in Deutschland und unter Ihrer Kontrolle.",
+    "beispiele": [
+      {
+        "titel": "Fragen zu QM-Handbuch und Arbeitsanweisungen",
+        "text": "Mitarbeitende fragen in eigenen Worten und erhalten die Antwort mit Verweis auf das zugrundeliegende Dokument."
+      },
+      {
+        "titel": "Kundenanforderungen prüfen",
+        "text": "Der Assistent gleicht Lastenhefte oder Anfragen mit Ihren bisherigen Angeboten und Fertigungsmöglichkeiten ab, markiert Abweichungen und bereitet einen Angebotsentwurf vor."
+      },
+      {
+        "titel": "Störungswissen sichern",
+        "text": "Frühere Störungs- und Wartungsberichte werden durchsuchbar. Auf eine Frage wie „Wie wurde Fehler X an Anlage Y behoben?“ findet der Assistent die passenden Einträge."
+      }
+    ]
+  }
+]
