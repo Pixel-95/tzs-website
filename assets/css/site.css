@@ -962,3 +962,33 @@ p {
     transition-duration: 0.01ms !important;
   }
 }
+.contact-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+}
+
+.contact-details__item {
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.contact-details__item h2 {
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+}
+
+.contact-details__item a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: #b3b4ae;
+  text-underline-offset: 4px;
+}
+
+.contact-details__item a + a {
+  margin-top: 10px;
+}
