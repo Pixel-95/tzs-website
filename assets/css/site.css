@@ -238,6 +238,17 @@ p {
   padding-inline: 20px;
 }
 
+.button--secondary {
+  border: 1px solid var(--charcoal);
+  background: transparent;
+  color: var(--ink);
+}
+
+.button--secondary:hover {
+  background: var(--charcoal);
+  color: #fff;
+}
+
 .button--light {
   background: #f5f5f1;
   color: var(--ink);
@@ -718,6 +729,7 @@ p {
 
 .footer-inner nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 22px;
 }
 
@@ -964,31 +976,84 @@ p {
 }
 .contact-details {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 20px;
 }
 
 .contact-details__item {
-  padding: clamp(28px, 4vw, 48px);
+  position: relative;
+  overflow: hidden;
+  min-height: 220px;
+  display: grid;
+  align-content: space-between;
+  gap: 32px;
+  padding: clamp(28px, 3.5vw, 44px);
   border-radius: var(--radius);
-  background: var(--surface);
+  transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
-.contact-details__item h2 {
-  margin-bottom: 20px;
-  font-size: 1.4rem;
+.contact-details__item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(32, 33, 31, 0.08);
 }
 
-.contact-details__item a {
+.contact-details__item--blue { background: var(--blue); }
+.contact-details__item--sand { background: var(--sand); }
+.contact-details__item--mist { background: var(--mist); }
+.contact-details__item--sage { background: var(--sage); }
+
+.contact-details__watermark {
+  position: absolute;
+  right: -4%;
+  bottom: -34%;
+  width: min(75%, 350px);
+  color: #fff;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.contact-details__watermark svg {
   display: block;
-  width: fit-content;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  text-decoration: underline;
-  text-decoration-color: #b3b4ae;
-  text-underline-offset: 4px;
+  width: 100%;
+  height: auto;
 }
 
-.contact-details__item a + a {
-  margin-top: 10px;
+.contact-details__icon,
+.contact-details__content {
+  position: relative;
+}
+
+.contact-details__icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.contact-details__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.contact-details__content {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.contact-details__label {
+  color: #555752;
+  font-size: 0.78rem;
+  font-weight: 720;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.contact-details__value {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
 }
