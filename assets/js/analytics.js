@@ -1,18 +1,33 @@
 (() => {
-  // Keep disabled until the consent provider calls setConsent on each page.
-  const analyticsEnabled = false;
   const measurementId = "G-6YDDCXNMQR";
   const eventName = "erstgespraech_klick";
   const placements = new Set(["navigation", "hero", "bottom"]);
   const campaignParams = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
   let consent = false;
   let initialized = false;
+  const disableKey = "ga-disable-" + measurementId;
+  window[disableKey] = true;
 
-  function setConsent(granted) {
-    if (!analyticsEnabled || !/^G-[A-Z0-9]+$/.test(measurementId)) return;
+  function setConsent(granted, { clearCookies = false } = {}) {
+    if (!/^G-[A-Z0-9]+$/.test(measurementId)) return;
+    const previous = consent;
     consent = granted === true;
-    window["ga-disable-" + measurementId] = !consent;
-    if (!consent || initialized) return;
+    window[disableKey] = !consent;
+    if (!consent) {
+      if (!previous && !clearCookies) return;
+      // Remove only this site's GA4 cookies, including after a cross-tab withdrawal.
+      const suffix = measurementId.slice(2);
+      for (const name of ["_ga", "_ga_" + suffix]) {
+        const expired = name + "=; Max-Age=0; Path=/";
+        document.cookie = expired;
+        document.cookie = expired + "; Domain=" + window.location.hostname;
+        if (window.location.hostname.endsWith(".tzsolutions.de")) {
+          document.cookie = expired + "; Domain=tzsolutions.de";
+        }
+      }
+      return;
+    }
+    if (previous || initialized) return;
     initialized = true;
 
     const url = new URL(window.location.href);
@@ -37,6 +52,8 @@
     window.gtag("config", measurementId, {
       page_location: pageLocation.href,
       page_referrer: pageReferrer,
+      cookie_expires: 15552000, // 180 days
+      cookie_update: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
     });
