@@ -12,14 +12,25 @@
   panel.innerHTML = `
     <div class="cookie-consent-copy">
       <h2 id="cookie-consent-title" tabindex="-1">Cookies</h2>
-      <p>Mit Ihrer Zustimmung nutzen wir Google Analytics, um unsere Website zu verbessern.
-        <a href="/datenschutz/#google-analytics">Datenschutzerklärung</a></p>
+      <p>Mit Ihrer Zustimmung nutzen wir ein Tool, um unsere Website zu verbessern.</p>
     </div>
     <div class="cookie-consent-actions">
       <button type="button" class="cookie-consent-button cookie-consent-button--primary" data-consent="accept">Akzeptieren</button>
       <button type="button" class="cookie-consent-button cookie-consent-button--secondary" data-consent="necessary">Nur notwendige</button>
     </div>`;
   document.body.append(panel);
+  const actions = panel.querySelector(".cookie-consent-actions");
+  const acceptButton = actions.querySelector('[data-consent="accept"]');
+  const necessaryButton = actions.querySelector('[data-consent="necessary"]');
+  const compact = window.matchMedia("(max-width: 660px)");
+  function orderButtons() {
+    // Match keyboard order to visual order at each breakpoint.
+    const focused = document.activeElement;
+    actions.insertBefore(compact.matches ? necessaryButton : acceptButton, actions.firstElementChild);
+    if (focused && actions.contains(focused)) focused.focus({ preventScroll: true });
+  }
+  orderButtons();
+  compact.addEventListener("change", orderButtons);
 
   function readChoice() {
     try {
@@ -34,7 +45,7 @@
 
   function fit() {
     document.documentElement.style.setProperty("--cookie-consent-height",
-      panel.hidden ? "0px" : `${Math.ceil(panel.getBoundingClientRect().height + 24)}px`);
+      panel.hidden ? "0px" : `${Math.ceil(panel.getBoundingClientRect().height)}px`);
   }
 
   function sync(force = false, clearCookies = false) {
