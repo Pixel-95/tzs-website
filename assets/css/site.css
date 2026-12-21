@@ -518,10 +518,13 @@ p {
   margin-bottom: 28px;
 }
 
+.product-card picture {
+  align-self: end;
+}
+
 .product-card img {
   width: 100%;
   height: 245px;
-  align-self: end;
   object-fit: contain;
   object-position: center bottom;
 }
