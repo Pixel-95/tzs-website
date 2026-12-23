@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="gespraech" viewBox="0 0 128 96">
+    <path fill="#dbe7f0" stroke="none" d="M13 50C6 22 38 3 64 10s48 7 50 32-19 48-52 45S20 78 13 50Z"/>
+    <path fill="#96b6cf" d="M53 39h41a11 11 0 0 1 11 11v12a11 11 0 0 1-11 11h-1l2 11-16-11H53a11 11 0 0 1-11-11V50a11 11 0 0 1 11-11Z"/>
+    <path fill="white" d="M31 17h42a12 12 0 0 1 12 12v15a12 12 0 0 1-12 12H46L29 69l2-13a12 12 0 0 1-12-12V29a12 12 0 0 1 12-12Z"/>
+    <path d="M34 32h34M34 41h21"/>
+    <circle cx="87" cy="56" r="19" fill="white"/>
+    <path d="M87 44v12l8 5M82 34h10M87 34v3"/>
+    <path d="m101 20 4-6m1 12 8-2" stroke="#688ca7"/>
+  </symbol>
+
+  <symbol id="analyse" viewBox="0 0 128 96">
+    <path fill="#f3e7c9" stroke="none" d="M19 38C27 7 73 4 95 18s26 49 1 61S34 91 23 71q-9-13-4-33Z"/>
+    <path d="M10 39h20m-16 9h12m-5 9h9m52-18h22m-19 9h29m-30 9h17" stroke="#a88643"/>
+    <circle cx="57" cy="43" r="29" fill="#dbba72"/>
+    <circle cx="57" cy="43" r="24" fill="white"/>
+    <path d="M36 40h8c6 0 4 5 11 5h10M37 33h11c6 0 4 6 11 6h13M38 52h10c5 0 6-7 11-7h18"/>
+    <circle cx="58" cy="45" r="4.3" fill="#eac77a"/>
+    <path d="m78 63 8 7"/>
+    <path fill="#fffcf5" d="M82 72l7-8 17 14c6 5-1 13-7 9Z"/>
+    <path d="m87 75 6-7M41 24l-4 5" stroke-width="1.5"/>
+  </symbol>
+
+  <symbol id="ziel" viewBox="0 0 128 96">
+    <path fill="#dce8df" stroke="none" d="M10 48C12 23 39 17 61 12s51-2 53 24-12 49-41 51S7 84 10 48Z"/>
+    <rect x="26" y="17" width="54" height="66" rx="6" fill="#a3bfad"/>
+    <path fill="white" d="M32 24h42v53H32z"/>
+    <rect x="41" y="12" width="24" height="14" rx="4" fill="white"/>
+    <path d="M50 19h6m-18 17 3 3 5-6m-8 16 3 3 5-6m-8 16 3 3 5-6m6-22h13m-13 13h8m-8 13h8"/>
+    <circle cx="86" cy="56" r="23" fill="white"/>
+    <circle cx="86" cy="56" r="15" fill="#a3bfad"/>
+    <circle cx="86" cy="56" r="6" fill="white"/>
+    <path d="m86 56 24-27"/>
+    <path d="m100 40 1-11 10-11v10l10 1-10 11Z" fill="#6d9780"/>
+  </symbol>
+
+  <symbol id="entwicklung" viewBox="0 0 128 96">
+    <path fill="#d9e3ee" stroke="none" d="M12 49C8 23 37 5 68 10s45 13 48 36-25 43-59 40S16 77 12 49Z"/>
+    <rect x="23" y="19" width="82" height="53" rx="5" fill="#9ebad3"/>
+    <rect x="29" y="25" width="70" height="41" rx="1.5" fill="white"/>
+    <path fill="white" d="M12 72h40l3 3h18l3-3h40l-5 6q-2 2-6 2H23q-4 0-6-2Z"/>
+    <path d="m43 40-6 6 6 6m12-12 6 6-6 6m-9 3 6-18"/>
+    <path d="m73 36 16 10-16 10V36l16 20V36L73 56" stroke-width="1.5" stroke="#587794"/>
+    <g fill="#b9d1e4">
+      <circle cx="73" cy="36" r="3.5"/><circle cx="73" cy="56" r="3.5"/>
+      <circle cx="89" cy="36" r="3.5"/><circle cx="89" cy="46" r="3.5"/><circle cx="89" cy="56" r="3.5"/>
+    </g>
+    <path d="m10 30 5 2m-5-13 6 6" stroke="#6688a3"/>
+  </symbol>
+
+  <symbol id="einfuehrung" viewBox="0 0 128 96">
+    <path fill="#dbe7db" stroke="none" d="M12 47C11 24 33 8 70 10s47 23 43 45-26 35-58 31S13 70 12 47Z"/>
+    <path d="M62 45v16M30 70v-9h68v9"/>
+    <g fill="#a2c2aa">
+      <rect x="17" y="68" width="26" height="14" rx="4"/>
+      <rect x="51" y="68" width="26" height="14" rx="4"/>
+      <rect x="85" y="68" width="26" height="14" rx="4"/>
+    </g>
+    <path d="M25 75h10m24 0h10m24 0h10"/>
+    <rect x="30" y="16" width="63" height="37" rx="5" fill="white"/>
+    <path d="M31 26h61M38 21h1m5 0h1m5 0h1M39 35h24M39 43h14"/>
+    <circle cx="89" cy="40" r="16" fill="#78a28a"/>
+    <path d="m81 40 6 6 10-12" stroke="white" stroke-width="3"/>
+  </symbol>
+
+  <symbol id="schulung" viewBox="0 0 128 96">
+    <path fill="#f3e7c9" stroke="none" d="M14 46C27 7 62 4 88 16s35 41 13 59S36 89 21 73q-12-11-7-27Z"/>
+    <rect x="42" y="15" width="64" height="42" rx="3" fill="white"/>
+    <path d="M39 15h70M74 57v9m-6 0h12"/>
+    <path fill="#e1bf76" d="M61 45V34h8v11zm13 0V29h8v16zm13 0V23h8v22z"/>
+    <path d="M46 51 65 34"/>
+    <circle cx="31" cy="33" r="8" fill="white"/>
+    <path d="M17 71V55a12 12 0 0 1 12-12h5q4 0 8 4l4 4 6-5q6-4 7 3 0 2-3 5l-8 7q-2 2-5 0l-4-4v14Z" fill="#dfbe75"/>
+    <path d="M24 71V56"/>
+    <g fill="white">
+      <circle cx="64" cy="69" r="7"/>
+      <circle cx="94" cy="69" r="7"/>
+      <path d="M50 86q2-10 14-10t14 10m2 0q2-10 14-10t14 10"/>
+    </g>
+  </symbol>
+
+  <symbol id="wartung" viewBox="0 0 128 96">
+    <path fill="#dbe7f0" stroke="none" d="M14 40C19 7 61 5 87 16s34 33 17 55-51 16-70 8S10 61 14 40Z"/>
+    <path d="M54 68v11M29 79h50"/>
+    <g fill="white">
+      <rect x="24" y="19" width="61" height="16" rx="4"/>
+      <rect x="24" y="36" width="61" height="16" rx="4"/>
+      <rect x="24" y="53" width="61" height="16" rx="4"/>
+    </g>
+    <path d="M34 27h1m6 0h1m-8 17h1m6 0h1m-8 17h1m6 0h1" stroke="#688ca7" stroke-width="3.5"/>
+    <path d="M60 27h17M60 44h12M60 61h5"/>
+    <rect x="50" y="75" width="9" height="8" rx="2" fill="#a8c4dc"/>
+    <path d="M99 35a14 14 0 0 0-17 18L63 72a6 6 0 0 0 9 9l19-19a14 14 0 0 0 18-17l-10 10-8-2-2-8Z" fill="#99bad4"/>
+    <path d="M68 76h.5" stroke-width="3"/>
+  </symbol>
+</svg>
