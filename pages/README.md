@@ -18,3 +18,5 @@ node tools/check_analytics.cjs
 ```
 
 Der GitHub-Pages-Workflow führt beide Schritte vor der Veröffentlichung aus. Er übernimmt die fertigen Seiten und die öffentlichen Dateien ohne Vorlagen und Build-Skripte.
+
+Im Veröffentlichungsordner ergänzt `tools/version_assets.py` die lokalen CSS- und JavaScript-URLs um einen Versionswert aus dem jeweiligen Dateiinhalt. Das gilt auch für Startseite und Pilotseiten. Vorhandene `?v=`-Werte werden dabei ersetzt. Die Quelldateien bleiben unverändert.
