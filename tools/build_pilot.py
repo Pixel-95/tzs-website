@@ -36,6 +36,7 @@ def render(template: str, branche: dict) -> str:
     )
     mailto = f"mailto:{EMAIL}?subject={quote(branche['betreff'])}"
     values = {
+        "slug": html.escape(branche["slug"]),
         "branche": html.escape(branche["branche"]),
         "fuer": html.escape(branche["fuer"]),
         "ort": html.escape(branche["ort"]),

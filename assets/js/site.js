@@ -1,6 +1,6 @@
 const MOBILE_BREAKPOINT = 720;
 const SCROLL_EDGE_TOLERANCE = 4;
-const desktopMediaQuery = window.matchMedia(`(min-width: ${MOBILE_BREAKPOINT + 1}px)`);
+const journeyMediaQuery = window.matchMedia(`(min-width: ${MOBILE_BREAKPOINT + 1}px) and (prefers-reduced-motion: no-preference)`);
 
 document.documentElement.classList.add("js");
 
@@ -12,6 +12,12 @@ const initialiseNavigation = () => {
   if (!toggle || !navigation) {
     return;
   }
+
+  const header = document.querySelector("[data-scroll-shadow]");
+  const updateShadow = () => {
+    header?.style.setProperty("--shadow-opacity", String(Math.max(0, Math.min(1, window.scrollY / 120))));
+  };
+  updateShadow();
 
   const close = () => {
     toggle.setAttribute("aria-expanded", "false");
@@ -57,6 +63,7 @@ const initialiseNavigation = () => {
   window.addEventListener(
     "scroll",
     () => {
+      updateShadow();
       if (window.innerWidth <= MOBILE_BREAKPOINT) {
         close();
       }
@@ -77,11 +84,12 @@ const initialiseScrollJourney = (journey) => {
     return null;
   }
 
+  let pinned = false;
   let travelDistance = 0;
   let animationFrame = 0;
 
   const updateButtons = () => {
-    if (desktopMediaQuery.matches) {
+    if (pinned) {
       return;
     }
 
@@ -91,7 +99,7 @@ const initialiseScrollJourney = (journey) => {
   };
 
   const scrollByCard = (direction) => {
-    if (desktopMediaQuery.matches) {
+    if (pinned) {
       return;
     }
 
@@ -104,7 +112,7 @@ const initialiseScrollJourney = (journey) => {
     const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
     const distance = firstCard.getBoundingClientRect().width + gap;
 
-    track.scrollBy({ left: direction * distance, behavior: "smooth" });
+    track.scrollBy({ left: direction * distance, behavior: "auto" });
   };
 
   previousButton.addEventListener("click", () => scrollByCard(-1));
@@ -114,7 +122,7 @@ const initialiseScrollJourney = (journey) => {
   const updatePosition = () => {
     animationFrame = 0;
 
-    if (!desktopMediaQuery.matches || travelDistance === 0) {
+    if (!pinned || travelDistance === 0) {
       return;
     }
 
@@ -132,7 +140,10 @@ const initialiseScrollJourney = (journey) => {
   };
 
   const measure = () => {
-    if (!desktopMediaQuery.matches) {
+    // Keep every card reachable when the viewport is too short to pin the track.
+    pinned = journeyMediaQuery.matches && track.offsetHeight + 108 <= window.innerHeight;
+    journey.classList.toggle("is-pinned", pinned);
+    if (!pinned) {
       travelDistance = 0;
       journey.style.removeProperty("--scroll-journey-height");
       journey.style.removeProperty("--scroll-journey-sticky-height");
@@ -141,7 +152,7 @@ const initialiseScrollJourney = (journey) => {
       return;
     }
 
-    track.style.setProperty("--scroll-journey-offset", "0px");
+    track.scrollLeft = 0;
     const viewportRight = viewport.getBoundingClientRect().right;
     const contentRight = contentShell?.getBoundingClientRect().right ?? viewportRight;
     const endAlignmentOffset = Math.max(0, viewportRight - contentRight);
@@ -191,4 +202,4 @@ const measureScrollJourneys = () => {
 
 window.addEventListener("scroll", updateScrollJourneys, { passive: true });
 window.addEventListener("resize", measureScrollJourneys);
-desktopMediaQuery.addEventListener("change", measureScrollJourneys);
+journeyMediaQuery.addEventListener("change", measureScrollJourneys);

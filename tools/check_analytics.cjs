@@ -12,7 +12,7 @@ function load(code) {
     constructor(placement) { this.dataset = { tzsErstgespraech: placement }; }
     closest() { return this; }
   }
-  const window = { location: { href: "https://tzsolutions.de/?utm_source=linkedin&utm_medium=organic_social&mail=private%40example.org#fragment" } };
+  const window = { location: new URL("https://tzsolutions.de/?utm_source=linkedin&utm_medium=organic_social&mail=private%40example.org#fragment") };
   const appended = [];
   const handlers = {};
   const document = {
@@ -28,15 +28,15 @@ function load(code) {
   }) };
 }
 
-const inert = load(source);
-inert.window.tzsAnalytics.setConsent(true);
-inert.click("bottom");
-assert.equal(inert.appended.length, 0);
-assert.equal(inert.window.dataLayer, undefined);
+const invalid = load(source.replace(/const measurementId = "[^"]*";/, 'const measurementId = "";'));
+invalid.window.tzsAnalytics.setConsent(true);
+invalid.click("bottom");
+assert.equal(invalid.appended.length, 0);
+assert.equal(invalid.window.dataLayer, undefined);
 
-const fakeId = "G-TEST123";
-const configured = load(source.replace("const analyticsEnabled = false;", "const analyticsEnabled = true;")
-    .replace(/const measurementId = "[^"]*";/, 'const measurementId = "G-TEST123";'));
+const configured = load(source);
+const [disableKey] = Object.keys(configured.window).filter((key) => key.startsWith("ga-disable-G-"));
+assert.equal(configured.window[disableKey], true);
 configured.click("hero");
 assert.equal(configured.window.dataLayer, undefined);
 configured.window.tzsAnalytics.setConsent("true");
@@ -46,7 +46,7 @@ configured.window.tzsAnalytics.setConsent(true);
 assert.equal(configured.appended.length, 1);
 const [init, config] = configured.window.dataLayer;
 assert.equal(init[0], "js");
-assert.equal(config[1], fakeId);
+assert.equal("ga-disable-" + config[1], disableKey);
 assert.equal(config[2].page_location, "https://tzsolutions.de/?utm_source=linkedin&utm_medium=organic_social");
 assert.equal(config[2].page_referrer, "https://www.linkedin.com");
 configured.click(undefined);
@@ -61,12 +61,18 @@ for (const placement of ["navigation", "hero", "bottom"]) {
 assert.equal(configured.window.dataLayer.length, 5);
 configured.window.tzsAnalytics.setConsent(false);
 configured.click("bottom");
-assert.equal(configured.window["ga-disable-" + fakeId], true);
+assert.equal(configured.window[disableKey], true);
 assert.equal(configured.window.dataLayer.length, 5);
-for (const [file, count] of [["index.html", 3], ["kontakt/index.html", 1]]) {
+for (const [file, count] of [
+  ["index.html", 3],
+  ["leistungen/index.html", 3],
+  ["kontakt/index.html", 1],
+  ["impressum/index.html", 1],
+  ["datenschutz/index.html", 1],
+]) {
   const page = read(file);
   const ctas = [...page.matchAll(/data-tzs-erstgespraech="[^"]+" href="([^"]+)"/g)];
   assert.equal(ctas.length, count);
   assert(ctas.every((cta) => cta[1].startsWith("mailto:info@tzsolutions.de?subject=Erstgespr")));
 }
-console.log("PASS: dormant deployment; consent gating and revocation; 4 mailto CTAs; protected URL fields; single tag load.");
+console.log("PASS: invalid ID handling; consent gating and revocation; 9 mailto CTAs; protected URL fields; single tag load.");

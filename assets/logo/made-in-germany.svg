@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none" stroke="#30312f">
+  <title>Made in Germany</title>
+  <defs>
+    <path id="top" d="M56 180a124 124 0 0 1 248 0"/>
+    <path id="bottom" d="M32 180a148 148 0 0 0 296 0"/>
+  </defs>
+  <circle cx="180" cy="180" r="172" stroke-width="4"/>
+  <circle cx="180" cy="180" r="163" stroke-width="5" stroke-dasharray="1.5 3.24"/>
+  <circle cx="180" cy="180" r="111" stroke-width="2.5"/>
+  <circle cx="180" cy="180" r="105" opacity=".55"/>
+  <g fill="#30312f" stroke="none" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="29" letter-spacing="6">
+    <text><textPath href="#top" startOffset="50%">MADE IN</textPath></text>
+    <text><textPath href="#bottom" startOffset="50%">GERMANY</textPath></text>
+    <circle cx="44" cy="180" r="5"/>
+    <circle cx="316" cy="180" r="5"/>
+  </g>
+  <!-- Simplified Natural Earth 1:50m contour from the tri2max medal. -->
+  <path transform="translate(180 180) scale(1.18) translate(-172 -175)" stroke-width="3.6" stroke-linejoin="round"
+    d="M167 239 150 234 148 237 138 237 139 227 145 212 128 209 124 204
+       126 198 121 192 124 186 118 175 122 168 119 162 129 160 132 153 128 148 133 146
+       134 128 144 128 149 133 151 124 158 125 164 130 155 123 151 117 155 112 151 106
+       162 107 167 110 165 113 179 115 178 122 184 123 197 114 211 119 213 125 217 127
+       219 136 216 142 222 148 223 157 221 161 226 171 223 179 218 175 219 178 197 187
+       194 191 192 189 199 205 212 216 207 223 200 227 203 239 193 235 179 241 172 238 169 243Z"/>
+</svg>
