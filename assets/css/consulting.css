@@ -626,15 +626,14 @@ html:not(.js) .scroll-journey__controls {
     max-height: 15vw;
   }
 
+  .logo-grid img:nth-child(3),
   .logo-grid img:nth-child(4),
-  .logo-grid img:nth-child(5),
-  .logo-grid img:nth-child(6) {
+  .logo-grid img:nth-child(5) {
     grid-column: span 2;
   }
 
   .logo-grid .logo-kit { width: 21vw; }
   .logo-grid .logo-ft { width: 10vw; }
-  .logo-grid img:nth-child(9) { grid-row: 2; grid-column: 4 / span 3; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
